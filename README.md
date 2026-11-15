@@ -24,8 +24,8 @@ NIY = Not implemented yet (it's not currently used in the game)
 - NPC animation 
 - Sound Effects - NIY
 - Quest System
-- Entering Buildings (poorly)
-- Buying items - NIY
+- Entering Buildings with a fade transition
+- Buying and selling items
 
 **Building Process**
 
@@ -33,4 +33,4 @@ I am building this in Unity, writing the scripts I need as I go in Visual Studio
 
 **Playing**
 
-As per usual, WASD or arrow keys to move. You can open the inventory/settings/map(/player-currently empty) with the 'i' key. Use the mouse to drag objects around the inventory or out of it. Use the 'e' key to interact with objects. 
+As per usual, WASD or arrow keys to move. You can open the inventory/settings/map(/player-currently empty) with the 'i' key. Use the mouse to drag objects around the inventory or out of it. Use the 'e' key to interact with objects. Right click objects to split or buy/sell.
