@@ -29,7 +29,7 @@ NIY = Not implemented yet (it's not currently used in the game)
 
 **Building Process**
 
-I am building this in Unity, writing the scripts I need as I go in Visual Studio. This is my first proper Unity project, so I am using an amazing tutorial (https://m.youtube.com/watch?v=HAVp6Z8b4xA&list=PLaaFfzxy_80HtVvBnpK_IjSC8_Y9AOhuP&index=3&pp=iAQB0gcJCY8Co7VqN5tD&ra=m). And an asset pack (https://pixel-boy.itch.io/ninja-adventure-asset-pack).
+I am building this in Unity, writing the scripts I need as I go in Visual Studio. I am using this asset pack (https://pixel-boy.itch.io/ninja-adventure-asset-pack).
 
 **Playing**
 
