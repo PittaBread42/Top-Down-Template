@@ -61,9 +61,6 @@ public class InventoryController : MonoBehaviour
         Item itemToAdd = itemPrefab.GetComponent<Item>();
         if (itemToAdd == null) return false;
         
-
-        if (itemToAdd.Name != "Reached")
-        {
             foreach (Transform slotTransform in InventoryPanel.transform)
             {
                 Slot slot = slotTransform.GetComponent<Slot>();
@@ -94,7 +91,7 @@ public class InventoryController : MonoBehaviour
 
             Debug.Log("Inventory is full");
             return false;
-        } return false;
+       
     }
 
     public List<InventorySaveData> GetInventoryItems()
