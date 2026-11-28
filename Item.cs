@@ -67,7 +67,11 @@ public class Item : MonoBehaviour
         Sprite itemIcon = GetComponent<Image>().sprite;
         if (ItemPickupUIController.Instance != null)
         {
-            ItemPickupUIController.Instance.ShowItemPickupUI(Name, itemIcon);
+            if(itemIcon != null)
+            {
+                ItemPickupUIController.Instance.ShowItemPickupUI(Name, itemIcon);
+            }
+            
         }
     }
 }
