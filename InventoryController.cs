@@ -61,36 +61,36 @@ public class InventoryController : MonoBehaviour
         Item itemToAdd = itemPrefab.GetComponent<Item>();
         if (itemToAdd == null) return false;
         
-            foreach (Transform slotTransform in InventoryPanel.transform)
+        foreach (Transform slotTransform in InventoryPanel.transform)
+        {
+            Slot slot = slotTransform.GetComponent<Slot>();
+            if (slot != null && slot.currentItem != null)
             {
-                Slot slot = slotTransform.GetComponent<Slot>();
-                if (slot != null && slot.currentItem != null)
+                Item slotItem = slot.currentItem.GetComponent<Item>();
+                if (slotItem != null && slotItem.ID == itemToAdd.ID)
                 {
-                    Item slotItem = slot.currentItem.GetComponent<Item>();
-                    if (slotItem != null && slotItem.ID == itemToAdd.ID)
-                    {
-                        slotItem.AddToStack();
-                        RebuildItemCounts();
-                        return true;
-                    }
-                }
-            }
-
-            foreach (Transform slotTransform in InventoryPanel.transform)
-            {
-                Slot slot = slotTransform.GetComponent<Slot>();
-                if (slot != null && slot.currentItem == null)
-                {
-                    GameObject newItem = Instantiate(itemPrefab, slot.transform);
-                    newItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-                    slot.currentItem = newItem;
+                    slotItem.AddToStack();
                     RebuildItemCounts();
                     return true;
                 }
             }
+        }
 
-            Debug.Log("Inventory is full");
-            return false;
+        foreach (Transform slotTransform in InventoryPanel.transform)
+        {
+            Slot slot = slotTransform.GetComponent<Slot>();
+            if (slot != null && slot.currentItem == null)
+            {
+                GameObject newItem = Instantiate(itemPrefab, slot.transform);
+                newItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                slot.currentItem = newItem;
+                RebuildItemCounts();
+                return true;
+            }
+        }
+
+        Debug.Log("Inventory is full");
+        return false;
        
     }
 
