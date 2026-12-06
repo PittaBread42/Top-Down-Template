@@ -2,17 +2,17 @@ using UnityEngine;
 using System.Collections.Generic;
 
 public class WellNPC : MonoBehaviour, IInteractable
-{   
+{
     public bool CanInteract()
     {
         return true;
     }
 
-    public bool Interact()
+    public void Interact()
     {
         if (WellController.Instance == null) return;
 
-        if (WellController.Instance.wellPanel.activeSelf) ?
+        if (WellController.Instance.magicPanel.activeSelf)
         {
             WellController.Instance.CloseWell();
         }
