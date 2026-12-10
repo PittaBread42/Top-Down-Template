@@ -11,7 +11,7 @@ public class Health : MonoBehaviour
     public TMP_Text healthText;
     public bool dead = false;
 
-    private void Start()
+    void Start()
     {
         currentHealth = maxHealth;
         UpdateHealthText();
