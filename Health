@@ -10,7 +10,6 @@ public class Health : MonoBehaviour
     public bool healthRegained = false;
 
     public TMP_Text healthLabel;
-    public Image healthIcon;
 
     private void Start()
     {
