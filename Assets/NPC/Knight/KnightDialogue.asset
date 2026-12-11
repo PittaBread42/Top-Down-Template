@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c787508901bbaa34da9617247819955e, type: 3}
+  m_Name: KnightDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Knight
+  npcPortrait: {fileID: 21300000, guid: 0352dc7fa6a7bb4499880898272f312e, type: 3}
+  dialogueLines:
+  - Hey!
+  - How's it going?
+  - Great!
+  - Could I ask a favour?
+  - Oh :(
+  - The town is lacking in stones. Could you collect some for us?
+  - You can find stones in the woods east of here.
+  - Good luck finding those stones!
+  - Thank you so much! These will be of great help!
+  endDialogueLines: 000000000100000101
+  typingSpeed: 0.05
+  voiceSound: {fileID: 8300000, guid: b79264b1115776a41a39d3f9d21ec691, type: 3}
+  voicePitch: 1
+  autoProgressLines: 010001000100010000
+  autoProgressDelay: 1.5
+  choices:
+  - dialogueIndex: 1
+    choices:
+    - Good
+    - Bad
+    nextDialogueIndexes: 0200000004000000
+    givesQuest: 
+  - dialogueIndex: 3
+    choices:
+    - Of course!
+    - No, sorry
+    nextDialogueIndexes: 0500000004000000
+    givesQuest: 
+  - dialogueIndex: 5
+    choices:
+    - Definitely!
+    - I'm busy.
+    nextDialogueIndexes: 0600000004000000
+    givesQuest: 0100
+  questInProgressIndex: 6
+  questCompletedIndex: 8
+  quest: {fileID: 11400000, guid: 55338d619d9f9e548a6f347934b2f04e, type: 2}

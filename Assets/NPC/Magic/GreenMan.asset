@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c787508901bbaa34da9617247819955e, type: 3}
+  m_Name: GreenMan
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Arbor Spirit
+  npcPortrait: {fileID: -8460268626561922479, guid: 14bc9eb8bb5a8b44eae44c60b6267e24, type: 3}
+  dialogueLines:
+  - ...
+  - WELCOME.
+  - YES. Now what do you want, child?
+  - Pfft, yes you are. You are weak and small. You are a chlld in magic.
+  - OH REALLY? And how would YOU help ME?!
+  - "AH, innocent weakling. Leave my house, and take your na\xEFvety with you."
+  - Hmm... You have spine, feeble thing. But I advise you to leave.
+  endDialogueLines: 00000000000101
+  typingSpeed: 0.05
+  voiceSound: {fileID: 0}
+  voicePitch: 1
+  autoProgressLines: 
+  autoProgressDelay: 1.5
+  choices:
+  - dialogueIndex: 1
+    choices:
+    - Thanks?
+    nextDialogueIndexes: 02000000
+    givesQuest: 
+  - dialogueIndex: 2
+    choices:
+    - Not a child!
+    - To help.
+    nextDialogueIndexes: 0300000004000000
+    givesQuest: 
+  - dialogueIndex: 4
+    choices:
+    - What do you want?
+    - I'll help you gain power.
+    nextDialogueIndexes: 0500000006000000
+    givesQuest: 
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  quest: {fileID: 0}

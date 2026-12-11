@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c787508901bbaa34da9617247819955e, type: 3}
+  m_Name: Arnold
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Arnold
+  npcPortrait: {fileID: -8460268626561922479, guid: e2e192fd583adfb4eb20dc439865922d, type: 3}
+  dialogueLines:
+  - Hello! How goes it?
+  - 'Wonderful! '
+  - You are a shaman, I see. Would you like to learn about your history?
+  - Shame. We'll speak later then.
+  - Perfect! I'll meet you inside.
+  - About magic? Of course.
+  - 'There are 5 types of magic in this world: fire, ice, arbor, terra and torment.'
+  - Fire magic is easy to control. It's eager to spead and grow.
+  - Fire is useful to cook and provide light. It is a good offense too.
+  - Ice is 'loyal,' in a sense. It's hard to learn initially, but once you master
+    it, it will be very reliable.
+  - Ice magic is great for defense and offence. It can passively ward off enemies
+    too.
+  - Arbor magic is erratic. It is random and values freedom. If you honour that,
+    it will protect you.
+  - Arbor magic is the most dangerous, deadly against most. But it is also the most
+    risky.
+  - Terra magic works consistently, but slowly. The more effort you put into learning
+    it, the more dramatic an event you can cause.
+  - 'If you put in the time, you can create canyons and earthquakes, moving the very
+    earth beneath your feet. '
+  - 'Torment... actually, don''t touch torment. It''s power is not worth losing your
+    soul for... '
+  - I've said too much. That's just like me. Farewlell.
+  endDialogueLines: 0000000101000000000000000000000001
+  typingSpeed: 0.075
+  voiceSound: {fileID: 0}
+  voicePitch: 1
+  autoProgressLines: 0001000000010001000100010001000100
+  autoProgressDelay: 1.5
+  choices:
+  - dialogueIndex: 0
+    choices:
+    - Tell me...
+    - Great!
+    nextDialogueIndexes: 0500000001000000
+    givesQuest: 
+  - dialogueIndex: 2
+    choices:
+    - Yes!
+    - I'm busy.
+    nextDialogueIndexes: 0400000003000000
+    givesQuest: 
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  quest: {fileID: 0}

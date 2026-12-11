@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c787508901bbaa34da9617247819955e, type: 3}
+  m_Name: 0 10
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Citrine
+  npcPortrait: {fileID: -638434034261059980, guid: 812e22e1b5ec38e48bee695cbdd24d72, type: 3}
+  dialogueLines:
+  - 'Name: Citrine                              Buy Price: 130 coins                        
+    Sell Price: 100 coins'
+  endDialogueLines: 01
+  typingSpeed: 0.05
+  voiceSound: {fileID: 0}
+  voicePitch: 1
+  autoProgressLines: 
+  autoProgressDelay: 1.5
+  choices: []
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  quest: {fileID: 0}
