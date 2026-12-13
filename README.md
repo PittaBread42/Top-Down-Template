@@ -26,6 +26,7 @@ NIY = Not implemented yet (it's not currently used in the game)
 - Quest System
 - Entering Buildings with a fade transition
 - Buying and selling items
+- A health measurement (currently text)
 
 **Building Process**
 
@@ -34,3 +35,12 @@ I am building this in Unity, writing the scripts I need as I go in Visual Studio
 **Playing**
 
 As per usual, WASD or arrow keys to move. You can open the inventory/settings/map(/player-currently empty) with the 'i' key. Use the mouse to drag objects around the inventory or out of it. Use the 'e' key to interact with objects. Right click objects to split or buy/sell.
+
+**Gallery** 
+
+<img width="1070" height="548" alt="image" src="https://github.com/user-attachments/assets/61284486-8bf4-4ba6-ab92-1e8d1f3276ba" />
+<img width="817" height="492" alt="Screenshot 2026-12-13 113707" src="https://github.com/user-attachments/assets/77e96e1a-4ab7-4c87-bcd6-dc024d0bc50a" />
+<img width="602" height="358" alt="image" src="https://github.com/user-attachments/assets/cc9ac778-c2ac-4771-8a50-aba39b803bc8" />
+<img width="835" height="448" alt="image" src="https://github.com/user-attachments/assets/cdb2af54-9973-4ece-828a-3869dc91b1c3" />
+<img width="1011" height="550" alt="image" src="https://github.com/user-attachments/assets/33a7c956-4e7c-4503-915a-1aeeb7452ff5" />
+
