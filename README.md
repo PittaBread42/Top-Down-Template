@@ -43,4 +43,5 @@ As per usual, WASD or arrow keys to move. You can open the inventory/settings/ma
 <img width="602" height="358" alt="image" src="https://github.com/user-attachments/assets/cc9ac778-c2ac-4771-8a50-aba39b803bc8" />
 <img width="835" height="448" alt="image" src="https://github.com/user-attachments/assets/cdb2af54-9973-4ece-828a-3869dc91b1c3" />
 <img width="1011" height="550" alt="image" src="https://github.com/user-attachments/assets/33a7c956-4e7c-4503-915a-1aeeb7452ff5" />
+<img width="331" height="267" alt="image" src="https://github.com/user-attachments/assets/e1c398ca-8abd-4c72-b191-bdc882e32830" />
 
