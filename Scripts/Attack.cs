@@ -2,9 +2,12 @@ using UnityEngine;
 
 public class Attack : MonoBehaviour
 {
-    public int power = 2.5;
+    private HarmfulDictionary harmDictionary;
+
+    public int power = 2;
     public float playerRange = 1.5f;
     private Animator animator;
+    private Collider2D collision;
 
     void Start()
     {
@@ -15,26 +18,26 @@ public class Attack : MonoBehaviour
 
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Space))
-        {  
-            Attack();   
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            Attacking(collision);
             animator.SetBool("isAttacking", false);
         }
-    }  
+    }
 
-    public void Attack()
+    public void Attacking(Collider2D collision)
     {
         animator.SetBool("isAttacking", true);
 
-        if (EnemyInRange())
+        if (EnemyInRange(collision))
         {
-            Health.Instance.TakeDamage(power);
-        }   
-    }  
+            //Health.Instance.TakeDamage(power);
+        }
+    }
 
-    bool EnemyInRange(Collider2D collision) 
+    bool EnemyInRange(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player") && collsion.gameObject )
+        if (collision.gameObject.CompareTag("Player") && collision.gameObject)
         {
             return true;
         }
@@ -43,4 +46,4 @@ public class Attack : MonoBehaviour
             return false;
         }
     }
-}           
+}
