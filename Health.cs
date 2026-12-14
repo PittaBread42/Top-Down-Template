@@ -45,7 +45,7 @@ public class Health : MonoBehaviour
         else if (currentHealth == 0)
         {
             Dead = true;
-            Dead(gameObject);
+            // Dead(gameObject);
             Dead = false;
         }
         
@@ -66,12 +66,12 @@ public class Health : MonoBehaviour
         healthLabel.text = currentHealth.ToString();
     } 
   
-    private void Dead(GameObject player)
-    {       
-        if (Dead == true)
-        {   
-            FadeTransition();
-            player.transform.position = new Vector3(0, -0.5f, 0);
-        }
-    }  
+    // private void Dead(GameObject player)
+    // {       
+    //     if (Dead == true)
+    //     {   
+    //         FadeTransition();
+    //         player.transform.position = new Vector3(0, -0.5f, 0);
+    //     }
+    // }  
 } 
