@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class HarmfulDictionary : MonoBehaviour
 {
-    public List<Item> harmPrefabs;
+    public List<Harm> harmPrefabs;
     private Dictionary<int, GameObject> harmDictionary;
 
     private void Awake()
@@ -18,7 +18,7 @@ public class HarmfulDictionary : MonoBehaviour
             }
         }
 
-        foreach (Item harm in harmPrefabs)
+        foreach (Harm harm in harmPrefabs)
         {
             harmDictionary[harm.ID] = harm.gameObject;
         }
