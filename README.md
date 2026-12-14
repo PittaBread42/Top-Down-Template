@@ -36,6 +36,8 @@ I am building this in Unity, writing the scripts I need as I go in Visual Studio
 
 As per usual, WASD or arrow keys to move. You can open the inventory/settings/map(/player-currently empty) with the 'i' key. Use the mouse to drag objects around the inventory or out of it. Use the 'e' key to interact with objects. Right click objects to split or buy/sell.
 
+Play the game here! https://play.unity.com/en/games/2ff10ec2-ef5c-45ca-ac90-88eb7df9c858/top-down-template-18
+
 **Gallery** 
 
 <img width="1070" height="548" alt="image" src="https://github.com/user-attachments/assets/61284486-8bf4-4ba6-ab92-1e8d1f3276ba" />
