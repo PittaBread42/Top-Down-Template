@@ -8,6 +8,7 @@ public class Attack : MonoBehaviour
 
     void Start()
     {
+        harmDictionary = FindFirstObjectByType<HarmfulDictionary>();
         animator = GetComponent<Animator>();
         animator.SetBool("isAttacking", false);
     }
@@ -16,7 +17,7 @@ public class Attack : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.Space))
         {  
-            Attack();  
+            Attack();   
             animator.SetBool("isAttacking", false);
         }
     }  
@@ -25,15 +26,15 @@ public class Attack : MonoBehaviour
     {
         animator.SetBool("isAttacking", true);
 
-        if (enemyInRange(enemy))
+        if (EnemyInRange())
         {
-            enemy.Health.Instance.TakeDamage(power);  
-        } 
-    } 
+            Health.Instance.TakeDamage(power);
+        }   
+    }  
 
-    bool enemyInRange(GameObjects enemy)
+    bool EnemyInRange(Collider2D collision) 
     {
-        if (Vector3.Distance(transform.position, enemy.transform.position) <= playerRange)
+        if (collision.gameObject.CompareTag("Player") && collsion.gameObject )
         {
             return true;
         }
