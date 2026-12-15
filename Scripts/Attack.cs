@@ -23,7 +23,7 @@ public class Attack : MonoBehaviour
             Attacking(collision);
             animator.SetBool("isAttacking", false);
         }
-    }
+    } 
 
     public void Attacking(Collider2D collision)
     {
@@ -38,7 +38,7 @@ public class Attack : MonoBehaviour
 
     bool EnemyInRange(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player") && collision.gameObject.GetComponent<Health>().currentHealth > 0)
+        if (collision.gameObject.GetComponent<Health>().currentHealth > 0)
         {
             return true;
         }
