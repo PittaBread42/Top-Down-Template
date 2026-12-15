@@ -31,13 +31,14 @@ public class Attack : MonoBehaviour
 
         if (EnemyInRange(collision))
         {
-            //Health.Instance.TakeDamage(power);
+            Health health = GetComponent<Health>();
+            health.TakeDamage(power);
         }
     }
 
     bool EnemyInRange(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player") && collision.gameObject)
+        if (collision.gameObject.CompareTag("Player") && collision.gameObject.GetComponent<Health>().currentHealth > 0)
         {
             return true;
         }
