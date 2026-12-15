@@ -34,11 +34,11 @@ public class Health : MonoBehaviour
         }
     }
 
-    public void TakeDamage()
+    public void TakeDamage(int power)
     {
         if (currentHealth > 0)
         {
-            currentHealth -= 1;
+            currentHealth -= power;
             healthChanged = true;
             damageTaken = true;
         }
@@ -82,4 +82,4 @@ public class Health : MonoBehaviour
             }
         }
     }  
-} 
+}  
