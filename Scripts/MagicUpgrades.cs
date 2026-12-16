@@ -7,20 +7,34 @@ public class MagicUpgrades : MonoBehaviour
     public int arborLevel = 0;
     public int terraLevel = 0;
     public int tormentLevel = 0;
+
+    void Start()
+    {
+        Completed completedComponent = GetComponent<Completed>(); 
+    }
     
     private void FireUpgrades()
     {
         if (fireLevel == 1)
         {
-            // Apply fire level 1 upgrades
+            if(completedComponent.magicLevel == 1)
+            {
+                IsCompleted = true;
+            }
         }
-        else if (fireLevel == 2)
-        {
-            // Apply fire level 2 upgrades
+        else if (fireLevel == 2)       
+        {  
+            if(completedComponent.magicLevel == 2)
+            {
+                IsCompleted = true;
+            }
         }
         else if (fireLevel == 3)
         {
-            // Apply fire level 3 upgrades
+            if(completedComponent.magicLevel == 3)
+            {
+                IsCompleted = true;
+            }
         }
     }
 
@@ -28,15 +42,24 @@ public class MagicUpgrades : MonoBehaviour
     {
         if (iceLevel == 1)
         {
-            // Apply ice level 1 upgrades
+            if(completedComponent.magicLevel == 1)
+            {
+                IsCompleted = true;
+            }
         }
         else if (iceLevel == 2)
         {
-            // Apply ice level 2 upgrades
+            if(completedComponent.magicLevel == 2)
+            {
+                IsCompleted = true;
+            }
         }
         else if (iceLevel == 3)
         {
-            // Apply ice level 3 upgrades
+            if(completedComponent.magicLevel == 3)
+            {
+                IsCompleted = true;
+            }
         }
     }
 
@@ -44,15 +67,24 @@ public class MagicUpgrades : MonoBehaviour
     {
         if (arborLevel == 1)
         {
-            // Apply arbor level 1 upgrades
+            if(completedComponent.magicLevel == 1)
+            {
+                IsCompleted = true;
+            }
         }
         else if (arborLevel == 2)
         {
-            // Apply arbor level 2 upgrades
+            if(completedComponent.magicLevel == 2)
+            {
+                IsCompleted = true;
+            }
         }
         else if (arborLevel == 3)
         {
-            // Apply arbor level 3 upgrades
+            if(completedComponent.magicLevel == 3)
+            {
+                IsCompleted = true;
+            }
         }
     }
 
@@ -60,15 +92,24 @@ public class MagicUpgrades : MonoBehaviour
     {
         if (terraLevel == 1)
         {
-            // Apply terra level 1 upgrades
+            if(completedComponent.magicLevel == 1)
+            {
+                IsCompleted = true;
+            }
         }
         else if (terraLevel == 2)
         {
-            // Apply terra level 2 upgrades
+            if(completedComponent.magicLevel == 2)
+            {
+                IsCompleted = true;
+            }
         }
         else if (terraLevel == 3)
         {
-            // Apply terra level 3 upgrades
+            if(completedComponent.magicLevel == 3)
+            {
+                IsCompleted = true;
+            }
         }
     }
 
@@ -76,15 +117,24 @@ public class MagicUpgrades : MonoBehaviour
     {
         if (tormentLevel == 1)
         {
-            // Apply torment level 1 upgrades
+            if(completedComponent.magicLevel == 1)
+            {
+                IsCompleted = true;
+            }
         }
         else if (tormentLevel == 2)
         {
-            // Apply torment level 2 upgrades
+            if(completedComponent.magicLevel == 2)
+            {
+                IsCompleted = true;
+            }
         }
         else if (tormentLevel == 3)
         {
-            // Apply torment level 3 upgrades
+            if(completedComponent.magicLevel == 3)
+            {
+                IsCompleted = true;
+            }
         }
     }
 }
