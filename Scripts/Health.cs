@@ -8,8 +8,9 @@ public class Health : MonoBehaviour
     public bool healthChanged = false;
     public bool damageTaken = false;
     public bool healthRegained = false;
+    public bool dead = false;
 
-    private TMP_Text healthLabel;
+    public TMP_Text healthLabel;
 
     private void Start()
     {
@@ -25,14 +26,14 @@ public class Health : MonoBehaviour
                 TakeDamage();
                 damageTaken = false;
             }
-            else if (healthRegained == true)
+            else if (healthRegained == true)  
             {
                 RegainHealth();
                 healthRegained = false;
             }
-            UpdateHealth();
+            UpdateHealth(); 
         }
-    }
+    } 
 
     public void TakeDamage(int power)
     {
@@ -41,12 +42,12 @@ public class Health : MonoBehaviour
             currentHealth -= power;
             healthChanged = true;
             damageTaken = true;
-        }
-        else if (currentHealth == 0)
-        {
-            Dead = true;
+        } 
+        else if (currentHealth == 0) 
+        {    
+            dead = true;
             Dead(collision);
-            Dead = false;
+            dead = false; 
         }
         
     }
@@ -68,7 +69,7 @@ public class Health : MonoBehaviour
   
     private void Dead(Collider2D collision)
     {       
-        if (Dead == true)
+        if (dead == true)
         {   
             if (collision.gameObject.CompareTag("Enemy"))
             {
