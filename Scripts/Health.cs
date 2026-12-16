@@ -1,86 +1,50 @@
 using UnityEngine;
-using TMPro;
 
-public class Health : MonoBehaviour
+public class Attack : MonoBehaviour
 {
-    public int maxHealth = 5;
-    public int currentHealth;
-    public bool healthChanged = false;
-    public bool damageTaken = false;
-    public bool healthRegained = false;
-    public bool dead = false;
+    private HarmfulDictionary harmDictionary;
 
-    public TMP_Text healthLabel;
+    public int power = 2;
+    public float playerRange = 1.5f;
+    private Animator animator;
+    private Collider2D collision;
 
-    private void Start()
+    void Start()
     {
-        currentHealth = maxHealth;
+        harmDictionary = FindFirstObjectByType<HarmfulDictionary>();
+        animator = GetComponent<Animator>();
+        animator.SetBool("isAttacking", false);
     }
 
     void Update()
     {
-        if (healthChanged == true)
+        if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (damageTaken == true)
-            {
-                TakeDamage();
-                damageTaken = false;
-            }
-            else if (healthRegained == true)  
-            {
-                RegainHealth();
-                healthRegained = false;
-            }
-            UpdateHealth(); 
+            Attacking(collision);
+            animator.SetBool("isAttacking", false);
         }
     } 
 
-    public void TakeDamage(int power)
+    public void Attacking(Collider2D collision)
     {
-        if (currentHealth > 0)
-        {
-            currentHealth -= power;
-            healthChanged = true;
-            damageTaken = true;
-        } 
-        else if (currentHealth == 0) 
-        {    
-            dead = true;
-            Dead(collision);
-            dead = false; 
-        }
-        
-    }
+        animator.SetBool("isAttacking", true);
 
-    public void RegainHealth()
-    {
-        if (currentHealth <= maxHealth)
+        if (EnemyInRange(collision))
         {
-            currentHealth += 1;
-            healthChanged = true;
-            healthRegained = true;
+            Health health = GetComponent<Health>();
+            health.TakeDamage(power);
         }
     }
 
-    private void UpdateHealth()
+    bool EnemyInRange(Collider2D collision)
     {
-        healthLabel.text = currentHealth.ToString();
-    } 
-  
-    private void Dead(Collider2D collision)
-    {       
-        if (dead == true)
-        {   
-            if (collision.gameObject.CompareTag("Enemy"))
-            {
-                Destroy(collision.gameObject);
-            }
-            else if (collision.gameObject.CompareTag("Player"))
-            {
-                FadeTranstion fadeTransition = FindObjectOfType<FadeTransition>();
-                fadeTransition.FadeOut();
-                collision.gameObject = Vector3.zero;
-            }
+        if (collision.gameObject.GetComponent<Health>().currentHealth > 0)
+        {
+            return true;
         }
-    }  
-}  
+        else
+        {
+            return false;
+        }
+    }
+}
