@@ -8,14 +8,15 @@ public class Health : MonoBehaviour
     public bool healthChanged = false;
     public bool damageTaken = false;
     public bool healthRegained = false;
-    public bool dead = false;
+
+    public bool dead;
 
     public TMP_Text healthLabel;
 
-    private void Start() 
+    private void Start()
     {
         currentHealth = maxHealth;
-        UpdateHealth(); 
+        UpdateHealth();
     }
 
     void Update()
@@ -27,35 +28,35 @@ public class Health : MonoBehaviour
                 TakeDamage();
                 damageTaken = false;
             }
-            else if (healthRegained == true)  
+            else if (healthRegained == true)
             {
                 RegainHealth();
                 healthRegained = false;
             }
-            UpdateHealth(); 
+            UpdateHealth();
         }
-    } 
+    }
 
-    public void TakeDamage(int power)
+    public void TakeDamage()
     {
         if (currentHealth > 0)
         {
-            currentHealth -= power;
+            currentHealth -= 1;
             healthChanged = true;
             damageTaken = true;
-        } 
-        else if (currentHealth == 0) 
-        {    
-            dead = true;
-            Dead(collision);
-            dead = false; 
         }
-        
+        else if (currentHealth == 0)
+        {
+            dead = true;
+            //Dead(collision);
+            dead = false;
+        }
+
     }
 
     public void RegainHealth()
     {
-        if (currentHealth <= maxHealth)
+        if (currentHealth < maxHealth)
         {
             currentHealth += 1;
             healthChanged = true;
@@ -65,23 +66,23 @@ public class Health : MonoBehaviour
 
     private void UpdateHealth()
     {
-        healthLabel.text = currentHealth.ToString();
-    } 
-  
-    private void Dead(Collider2D collision)
-    {       
-        if (dead == true)
-        {   
-            if (collision.gameObject.CompareTag("Enemy"))
-            {
-                Destroy(collision.gameObject);
-            }
-            else if (collision.gameObject.CompareTag("Player"))
-            {
-                FadeTranstion fadeTransition = FindObjectOfType<FadeTransition>();
-                fadeTransition.FadeOut();
-                collision.gameObject = Vector3.zero;
-            }
-        }
-    }  
-}  
+        healthLabel.text = "Health: " + currentHealth;
+    }
+
+    //private void Dead(Collider2D collision)
+    //{
+    //    if (dead == true)
+    //    {
+    //        if (collision.gameObject.CompareTag("Enemy"))
+    //        {
+    //            Destroy(collision.gameObject);
+    //        }
+    //        else if (collision.gameObject.CompareTag("Player"))
+    //        {
+    //            FadeTranstion fadeTransition = FindFirstObjectByType<FadeTransition>();
+    //            fadeTransition.FadeOut();
+    //            collision.gameObject = Vector3.zero;
+    //        }
+    //    }
+    //}
+}
