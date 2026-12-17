@@ -9,13 +9,13 @@ public class Quest : ScriptableObject
     public string questID;
     public string questName;
     public string description;
-    public List<QuestObjectives> objectives;
+    public List<QuestObjective> objectives;
 
     private void OnValidate()
-    { 
-        if(string.IsNullOrEmpty(questID))
+    {
+        if (string.IsNullOrEmpty(questID))
         {
-            questID = questName + Guid.newGuid().ToString();
+            questID = questName + Guid.NewGuid().ToString();
         }
     }
 }
@@ -25,33 +25,36 @@ public class QuestObjective
 {
     public string description;
     public ObjectiveType type;
+    public string objectID;
+    public int requiredAmount;
+    public int currentAmount;
 
-    if (type == ObjectiveType.CollectItem)
-    {
-        public string objectID;
-        public int requiredAmount;
-        public int currentAmount;
+    //    if (type == ObjectiveType.CollectItem)
+    //    {
+    //        public string objectID;
+    //        public int requiredAmount;
+    //        public int currentAmount;
 
-        public bool IsCompleted => currentAmount >= requiredAmount;
-    }
-    else if (type == ObjectiveType.DefeatEnemy)
-    {
-        public string enemyID;
-        public int requiredAmount;
-        public int currentAmount;
+    public bool IsCompleted => currentAmount >= requiredAmount;
+    //}
+    //    else if (type == ObjectiveType.DefeatEnemy)
+    //    {
+    //        public string enemyID;
+    //        public int requiredAmount;
+    //        public int currentAmount;
 
-        public bool IsCompleted => currentAmount >= requiredAmount;
-    }
-    else if (type == ObjectiveType.ReachLocation)
-    {
-        public string locationID;
-        public bool IsCompleted;
-    }
-    else if (type == ObjectiveType.TalkNPC) 
-    {
-        public string npcID;
-        public bool IsCompleted;
-    }
+    //        public bool IsCompleted => currentAmount >= requiredAmount;
+    //    }
+    //    else if (type == ObjectiveType.ReachLocation)
+    //    {
+    //        public string locationID;
+    //        public bool IsCompleted;
+    //    }
+    //    else if (type == ObjectiveType.TalkNPC)
+    //    {
+    //        public string npcID;
+    //        public bool IsCompleted;
+    //}
 
 }
 
@@ -59,19 +62,19 @@ public enum ObjectiveType { CollectItem, DefeatEnemy, ReachLocation, TalkNPC }
 
 [System.Serializable]
 public class QuestProgress
-{ 
+{
     public Quest quest;
     public List<QuestObjective> objectives;
 
     public QuestProgress(Quest quest)
     {
         this.quest = quest;
-        objectives = new List<QuestObjetive>();
+        objectives = new List<QuestObjective>();
 
-        foreach(var obj in quest.objectives)
+        foreach (var obj in quest.objectives)
         {
-            if (obj.type == ObjectiveType.CollectItem)
-            {
+            //if (obj.type == ObjectiveType.CollectItem)
+            //{
                 objectives.Add(new QuestObjective
                 {
                     objectID = obj.objectID,
@@ -80,36 +83,36 @@ public class QuestProgress
                     requiredAmount = obj.requiredAmount,
                     currentAmount = 0
                 });
-            }
-            else if (obj.type == ObjectiveType.DefeatEnemy)
-            {
-                objectives.Add(new QuestObjective
-                {
-                    enemyID = obj.enemyID,
-                    description = obj.description,
-                    type = obj.type,
-                    requiredAmount = obj.requiredAmount,
-                    currentAmount = 0
-                });
-            }
-            else if (obj.type == ObjectiveType.ReachLocation)
-            {
-                objectives.Add(new QuestObjective
-                {
-                    locationID = obj.locationID,
-                    description = obj.description,
-                    type = obj.type
-                });
-            }
-            else if (obj.type == ObjectiveType.TalkNPC)
-            {
-                objectives.Add(new QuestObjective
-                {
-                    npcID = obj.npcID,
-                    description = obj.description,
-                    type = obj.type
-                });
-            }
+            //}
+            //else if (obj.type == ObjectiveType.DefeatEnemy)
+            //{
+            //    objectives.Add(new QuestObjective
+            //    {
+            //        enemyID = obj.enemyID,
+            //        description = obj.description,
+            //        type = obj.type,
+            //        requiredAmount = obj.requiredAmount,
+            //        currentAmount = 0
+            //    });
+            //}
+            //else if (obj.type == ObjectiveType.ReachLocation)
+            //{
+            //    objectives.Add(new QuestObjective
+            //    {
+            //        locationID = obj.locationID,
+            //        description = obj.description,
+            //        type = obj.type
+            //    });
+            //}
+            //else if (obj.type == ObjectiveType.TalkNPC)
+            //{
+            //    objectives.Add(new QuestObjective
+            //    {
+            //        npcID = obj.npcID,
+            //        description = obj.description,
+            //        type = obj.type
+            //    });
+            //}
         }
     }
 
