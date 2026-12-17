@@ -16,22 +16,22 @@ public class QuestController : MonoBehaviour
 
         questUI = FindFirstObjectByType<QuestUI>();
         InventoryController.Instance.OnInventoryChanged += ChechInventoryForQuests;
-    }  
+    }
  
-    public void AcceptQuest(Quest quest) 
+    public void AcceptQuest(Quest quest)
     {     
-        if(IsQuestActive(quest.questID)) return; 
-        activeQuests.Add(new QuestProgress(quest));    
- 
-        CheckInventoryForQuests(); 
-        questUI.UpdateQuestUI(); 
-    } 
+        if(IsQuestActive(quest.questID)) return;
+        activeQuests.Add(new QuestProgress(quest));
+
+        CheckInventoryForQuests();
+        questUI.UpdateQuestUI();
+    }
 
     public bool IsQuestActive(string questID) => activeQuests.Exists(q => q.QuestID == questID);
     
     public void CheckInventoryForQuests()      
     {
-        Dictionary<int, int> = InventoryController.Instance.GetItemCounts();
+        Dictionary<int, int> itemCounts = InventoryController.Instance.GetItemCounts();
 
         foreach(QuestProgress quest in activeQuests)
         {
