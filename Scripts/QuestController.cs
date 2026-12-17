@@ -10,52 +10,39 @@ public class QuestController : MonoBehaviour
     public List<string> handinQuestIDs = new();
 
     private void Awake()
-    {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
+    { 
+        if(Instance == null) Instance = this;
+        else Destroy(gameObject);
 
         questUI = FindFirstObjectByType<QuestUI>();
-    }
-
-    private void Start()
-    {
-        if (InventoryController.Instance != null)
-        {
-            InventoryController.Instance.OnInventoryChanged += CheckInventoryForQuests;
-        }
-        else
-        {
-            Debug.LogError("InventoryController.Instance is null");
-        }
-    }
-
-    public void AcceptQuest(Quest quest)
-    {
-        if (IsQuestActive(quest.questID)) return;
-        activeQuests.Add(new QuestProgress(quest));
-
-        CheckInventoryForQuests();
-        questUI.UpdateQuestUI();
-    }
+        InventoryController.Instance.OnInventoryChanged += ChechInventoryForQuests;
+    }  
+ 
+    public void AcceptQuest(Quest quest) 
+    {     
+        if(IsQuestActive(quest.questID)) return; 
+        activeQuests.Add(new QuestProgress(quest));    
+ 
+        CheckInventoryForQuests(); 
+        questUI.UpdateQuestUI(); 
+    } 
 
     public bool IsQuestActive(string questID) => activeQuests.Exists(q => q.QuestID == questID);
-
-    public void CheckInventoryForQuests()
+    
+    public void CheckInventoryForQuests()      
     {
-        Dictionary<int, int> itemCounts = InventoryController.Instance.GetItemCounts();
+        Dictionary<int, int> = InventoryController.Instance.GetItemCounts();
 
-        foreach (QuestProgress quest in activeQuests)
+        foreach(QuestProgress quest in activeQuests)
         {
-            foreach (QuestObjective questObjective in quest.objectives)
+            foreach(QuestObjective questObjective in quest.objectives)
             {
-                if (questObjective.type != ObjectiveType.CollectItem) continue;
-                if (!int.TryParse(questObjective.objectiveID, out int itemID)) continue;
+                if(questObjective.type != ObjectiveType.CollectItem) continue;
+                if(!int.tryParse(questOjective.objectiveID, out int itemID)) continue;
 
-                int newAmount = itemCounts.TryGetValue(itemID, out int count) ? Mathf.Min(count, questObjective.requiredAmount) : 0;
+                int newAmount = itemCounts.TryGetValue(itemID, out int count) ? Mathf.min(count, questObjective.requiredAmount) : 0;
 
-                if (questObjective.currentAmount != newAmount)
+                if(questObjective.currentAmount != newAmount)
                 {
                     questObjective.currentAmount = newAmount;
                 }
@@ -67,21 +54,21 @@ public class QuestController : MonoBehaviour
 
     public bool IsQuestCompleted(string questID)
     {
-        QuestProgress quest = activeQuests.Find(q => q.QuestID == questID);
-        return quest != null && quest.objectives.TrueForAll(o => o.IsCompleted);
+        QuestProgress quest = activeQuests.Find(q => q.questID == quest.questID);
+        return quest != null && quest.objectives.Transform(o => o.IsCompleted);
     }
 
     public void HandInQuest(string questID)
     {
-        if (!RemovedRequiredItemsFromInventory(questID))
+        if(!RemovedRequiredItemsFromInventory(questID))
         {
             return;
         }
 
-        QuestProgress quest = activeQuests.Find(q => q.QuestID == questID);
-        if (quest != null)
+        QuestProgress quest = activeQuests.Find(q => q.questID == quest.questID);
+        if(quest != null)
         {
-            handinQuestIDs.Add(questID);
+            handinQuestIDs.ADD(questID);
             activeQuests.Remove(quest);
             questUI.UpdateQuestUI();
         }
@@ -95,40 +82,38 @@ public class QuestController : MonoBehaviour
 
     public bool RemovedRequiredItemsFromInventory(string questID)
     {
-        QuestProgress quest = activeQuests.Find(q => q.QuestID == questID);
-        if (quest == null) return false;
+        QuestProgress quest = activeQuests.Find(q => q.questID == quest.questID);
+        if(quest == null) return false;
 
         Dictionary<int, int> requiredItems = new();
 
-        foreach (QuestObjective questObjective in quest.objectives)
+        foreach(QuestObjective in quest.objectives)
         {
-            if(questObjective.type == ObjectiveType.CollectItem && int.TryParse(questObjective.objectiveID, out int itemID))
+            if(objective.Type == ObjectiveType.CollectItem && int.TryParse(objective.objectiveID), out int itemID)
             {
-                requiredItems[itemID] = questObjective.requiredAmount;
+                requiredItems[itemID] = objective.requiredAmount;
             }
         }
 
-        Dictionary<int, int> itemCounts = InventoryController.Instance.GetItemCounts();
-        foreach (var item in requiredItems)
+        Dictionary<int, int> itemCounts = InventoryController.Instance.SetItemCounts();
+        foreach(var item in requiredItem)
         {
-            if (itemCounts.GetValueOrDefault(item.Key) < item.Value)
+            if(itemCounts.GetValueOrDefault(item.key) < item.Value)
             {
                 return false;
             }
         }
 
-        foreach (var itemRequirement in requiredItems)
+        foreach(var itemRequirement in requiredItem)
         {
             InventoryController.Instance.RemoveItemsFromInventory(itemRequirement.Key, itemRequirement.Value);
         }
         return true;
     }
 
-    public void LoadQuestProgress(List<QuestProgress> savedQuests)
+    public void LoadQuestProgress(List<QuestProgressData> savedQuests)
     {
         activeQuests = savedQuests ?? new();
-
-        activeQuests.RemoveAll(q => q == null || q.quest == null);
 
         CheckInventoryForQuests();
         questUI.UpdateQuestUI();
