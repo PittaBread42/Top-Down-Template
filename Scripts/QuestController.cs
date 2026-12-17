@@ -15,7 +15,7 @@ public class QuestController : MonoBehaviour
         else Destroy(gameObject);
 
         questUI = FindFirstObjectByType<QuestUI>();
-        InventoryController.Instance.OnInventoryChanged += ChechInventoryForQuests;
+        InventoryController.Instance.OnInventoryChanged += CheckInventoryForQuests;
     }
  
     public void AcceptQuest(Quest quest)
