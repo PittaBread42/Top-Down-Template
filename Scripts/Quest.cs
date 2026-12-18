@@ -23,11 +23,13 @@ public class Quest : ScriptableObject
 [System.Serializable]
 public class QuestObjective
 {
+    public string objectiveID;
     public string description;
     public ObjectiveType type;
-    public string objectID;
     public int requiredAmount;
     public int currentAmount;
+
+    public bool IsCompleted => currentAmount >= requiredAmount;
 
     //    if (type == ObjectiveType.CollectItem)
     //    {
@@ -35,7 +37,6 @@ public class QuestObjective
     //        public int requiredAmount;
     //        public int currentAmount;
 
-    public bool IsCompleted => currentAmount >= requiredAmount;
     //}
     //    else if (type == ObjectiveType.DefeatEnemy)
     //    {
@@ -58,7 +59,7 @@ public class QuestObjective
 
 }
 
-public enum ObjectiveType { CollectItem, DefeatEnemy, ReachLocation, TalkNPC }
+public enum ObjectiveType { CollectItem, DefeatEnemy, ReachLocation, TalkNPC, Custom }
 
 [System.Serializable]
 public class QuestProgress
@@ -77,7 +78,7 @@ public class QuestProgress
             //{
                 objectives.Add(new QuestObjective
                 {
-                    objectID = obj.objectID,
+                    objectiveID = obj.objectiveID,
                     description = obj.description,
                     type = obj.type,
                     requiredAmount = obj.requiredAmount,
