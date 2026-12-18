@@ -54,9 +54,6 @@ public class NPC : MonoBehaviour, IInteractable
         }
         else if (questState == QuestState.Completed)
         {
-            //foreach (QuestList questList in dialogueData.quests)
-            //{ 
-            //}
             dialogueIndex = quests.questCompletedIndex;
         }
 
