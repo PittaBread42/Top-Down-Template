@@ -8,14 +8,21 @@ public class QuestController : MonoBehaviour
     private QuestUI questUI;
 
     public List<string> handinQuestIDs = new();
-
+     
     private void Awake()
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
 
         questUI = FindFirstObjectByType<QuestUI>();
-        InventoryController.Instance.OnInventoryChanged += CheckInventoryForQuests;
+        if (InventoryController.Instance != null)
+        {
+            InventoryController.Instance.OnInventoryChanged += CheckInventoryForQuests;
+        }
+        else
+        {
+            Debug.LogError("InventoryController.Instance is null");
+        }
     }
 
     public void AcceptQuest(Quest quest)
@@ -38,7 +45,7 @@ public class QuestController : MonoBehaviour
             foreach (QuestObjective questObjective in quest.objectives)
             {
                 if (questObjective.type != ObjectiveType.CollectItem) continue;
-                if (!int.TryParse(questObjective.objectID, out int itemID)) continue;
+                if (!int.TryParse(questObjective.objectiveID, out int itemID)) continue;
 
                 int newAmount = itemCounts.TryGetValue(itemID, out int count) ? Mathf.Min(count, questObjective.requiredAmount) : 0;
 
@@ -89,7 +96,7 @@ public class QuestController : MonoBehaviour
 
         foreach (QuestObjective questObjective in quest.objectives)
         {
-            if (questObjective.type == ObjectiveType.CollectItem && int.TryParse(questObjective.objectID, out int itemID))
+            if (questObjective.type == ObjectiveType.CollectItem && int.TryParse(questObjective.objectiveID, out int itemID))
             {
                 requiredItems[itemID] = questObjective.requiredAmount;
             }
