@@ -24,6 +24,7 @@ public class NPCDialogue : ScriptableObject
 public class DialogueChoice
 {
     public int dialogueIndex;
+    public int questIndex;
     public string[] choices;
     public int[] nextDialogueIndexes;
     public bool[] givesQuest;
@@ -36,5 +37,4 @@ public class QuestList
     public int questInProgressIndex;
     public int questCompletedIndex;
     public Quest quest;
-    public int questElement;
 }
