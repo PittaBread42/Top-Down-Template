@@ -11,10 +11,16 @@ public class QuestController : MonoBehaviour
      
     private void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        if (Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
 
         questUI = FindFirstObjectByType<QuestUI>();
+    }
+
+    private void Start()
+    {
         if (InventoryController.Instance != null)
         {
             InventoryController.Instance.OnInventoryChanged += CheckInventoryForQuests;
@@ -121,6 +127,8 @@ public class QuestController : MonoBehaviour
     public void LoadQuestProgress(List<QuestProgress> savedQuests)
     {
         activeQuests = savedQuests ?? new();
+
+        activeQuests.RemoveAll(q => q == null || q.quest == null);
 
         CheckInventoryForQuests();
         questUI.UpdateQuestUI();
