@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class NPC : MonoBehaviour, IInteractable
 {
     public NPCDialogue dialogueData;
+    public QuestList quests;
     private DialogueController dialogueUI;
     private int dialogueIndex;
     private bool isTyping, isDialogueActive;
@@ -49,14 +50,14 @@ public class NPC : MonoBehaviour, IInteractable
         }
         else if (questState == QuestState.InProgress)
         {
-            dialogueIndex = dialogueData.questInProgressIndex;
+            dialogueIndex = quests.questInProgressIndex;
         }
         else if (questState == QuestState.Completed)
         {
             //foreach (QuestList questList in dialogueData.quests)
             //{ 
             //}
-            dialogueIndex = dialogueData.questCompletedIndex;
+            dialogueIndex = quests.questCompletedIndex;
         }
 
         isDialogueActive = true;
@@ -70,9 +71,9 @@ public class NPC : MonoBehaviour, IInteractable
 
     private void SyncQuestState()
     {
-        if (dialogueData.quest == null) return;
+        if (quests.quest == null) return;
 
-        string questID = dialogueData.quest.questID;
+        string questID = quests.quest.questID;
 
 
         if (QuestController.Instance.IsQuestCompleted(questID) || QuestController.Instance.IsQuestHandedIn(questID))
@@ -166,7 +167,7 @@ public class NPC : MonoBehaviour, IInteractable
     {
         if (givesQuest)
         {
-            QuestController.Instance.AcceptQuest(dialogueData.quest);
+            QuestController.Instance.AcceptQuest(quests.quest);
             questState = QuestState.InProgress;
         }
         dialogueIndex = nextIndex;
@@ -182,9 +183,9 @@ public class NPC : MonoBehaviour, IInteractable
 
     public void EndDialogue()
     {
-        if (questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID))
+        if (questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(quests.quest.questID))
         {
-            HandleQuestCompletion(dialogueData.quest);
+            HandleQuestCompletion(quests.quest);
         }
 
         StopAllCoroutines();
