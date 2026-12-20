@@ -113,7 +113,6 @@ public class SaveController : MonoBehaviour
             LoadShopStates(saveData.shopStates);
             if (CurrencyController.Instance != null)
             {
-                Debug.LogWarning("Reached line 114");
                 CurrencyController.Instance.SetGold(saveData.playerGold);
             }
 

@@ -4,16 +4,19 @@ using TMPro;
 public class Health : MonoBehaviour
 {
     public int maxHealth = 5;
-    private int currentHealth;
+    public int currentHealth;
     public bool healthChanged = false;
     public bool damageTaken = false;
     public bool healthRegained = false;
+
+    public bool dead;
 
     public TMP_Text healthLabel;
 
     private void Start()
     {
         currentHealth = maxHealth;
+        UpdateHealth();
     }
 
     void Update()
@@ -44,16 +47,16 @@ public class Health : MonoBehaviour
         }
         else if (currentHealth == 0)
         {
-            //Dead = true;
-            //Dead(gameObject);
-            //Dead = false;
+            dead = true;
+            //Dead(collision);
+            dead = false;
         }
 
     }
 
     public void RegainHealth()
     {
-        if (currentHealth <= maxHealth)
+        if (currentHealth < maxHealth)
         {
             currentHealth += 1;
             healthChanged = true;
@@ -63,15 +66,23 @@ public class Health : MonoBehaviour
 
     private void UpdateHealth()
     {
-        healthLabel.text = currentHealth.ToString();
+        healthLabel.text = "Health: " + currentHealth;
     }
 
-    //private void Dead(GameObject player)
+    //private void Dead(Collider2D collision)
     //{
-    //    if (Dead == true)
+    //    if (dead == true)
     //    {
-    //        FadeTransition();
-    //        player.transform.position = new Vector3(0, -0.5f, 0);
+    //        if (collision.gameObject.CompareTag("Enemy"))
+    //        {
+    //            Destroy(collision.gameObject);
+    //        }
+    //        else if (collision.gameObject.CompareTag("Player"))
+    //        {
+    //            FadeTranstion fadeTransition = FindFirstObjectByType<FadeTransition>();
+    //            fadeTransition.FadeOut();
+    //            collision.gameObject = Vector3.zero;
+    //        }
     //    }
     //}
 }

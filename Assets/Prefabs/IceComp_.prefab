@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3889204025143349733}
   - component: {fileID: 2983974584537555931}
   - component: {fileID: 8998646449547891321}
+  - component: {fileID: 2410038733032097497}
   m_Layer: 0
   m_Name: IceComp_
   m_TagString: Untagged
@@ -138,3 +139,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &2410038733032097497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664346293972764219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62602acacb8e66f47af0bf559ce3af0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Completed
+  itemPrefab: {fileID: 1664346293972764219}
+  completedSprite: {fileID: 1582664997, guid: 5e71e430171549341868c7b352de7071, type: 3}

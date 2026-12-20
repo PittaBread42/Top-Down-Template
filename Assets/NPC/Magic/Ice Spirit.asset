@@ -18,19 +18,37 @@ MonoBehaviour:
   - Hello. Feel free to leave whenever you wish.
   - Hmmpf. Good
   - Well... don't expect me to be friendly.
-  endDialogueLines: 000101
+  - ...
+  - Still here, hmm? Well, if you insist on pestering me, you wouldn't mind getting
+    something for me, would you?
+  - Good. I desire a special kind of metal only found in icy regions. Bring a sample
+    to me. Now.
+  - 'WHAT DID I TELL YOU? '
+  - If you're as incompetent as you seem, then perhaps you requie some assistance.
+  - 'Go south. Through the cherry forest and onto the peninsula. That''s all you
+    get. '
+  - Good! Finally. Now leave.
+  endDialogueLines: 00010000000100000101
   typingSpeed: 0.05
   voiceSound: {fileID: 0}
   voicePitch: 1
-  autoProgressLines: 000000
+  autoProgressLines: 00000000010000010000
   autoProgressDelay: 1.5
   choices:
   - dialogueIndex: 0
+    questIndex: 0
     choices:
     - No, I shan't.
     - Well...fine
     nextDialogueIndexes: 0200000001000000
     givesQuest: 
-  questInProgressIndex: 0
-  questCompletedIndex: 0
-  quest: {fileID: 0}
+  - dialogueIndex: 4
+    questIndex: 0
+    choices:
+    - I-
+    nextDialogueIndexes: 05000000
+    givesQuest: 01
+  quests:
+  - questInProgressIndex: 7
+    questCompletedIndex: 9
+    quest: {fileID: 11400000, guid: 7e32b5329f824cb469e7fb3850f58c4e, type: 2}

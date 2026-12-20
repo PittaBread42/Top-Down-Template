@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 612607117
-  m_SortingLayer: 5
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2176464878204383778, guid: bb8c0aaa7b55f9b469f7bbe164c4d59a, type: 3}
@@ -158,6 +158,8 @@ MonoBehaviour:
     quantity: 10
   - itemID: 7
     quantity: 10
+  - itemID: 4
+    quantity: 1
 --- !u!1 &8815709737128032981
 GameObject:
   m_ObjectHideFlags: 0

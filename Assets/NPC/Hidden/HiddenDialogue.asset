@@ -34,28 +34,33 @@ MonoBehaviour:
   autoProgressDelay: 1.5
   choices:
   - dialogueIndex: 0
+    questIndex: 0
     choices:
     - Who are you?
     - Why are you under this table?
     nextDialogueIndexes: 0100000001000000
     givesQuest: 
   - dialogueIndex: 1
+    questIndex: 0
     choices:
     - So, uhh...
     - Wanna come out?
     nextDialogueIndexes: 0300000002000000
     givesQuest: 
   - dialogueIndex: 4
+    questIndex: 0
     choices:
     - Yeah...?
     - I'm leaving.
     nextDialogueIndexes: 0600000005000000
     givesQuest: 
   - dialogueIndex: 7
+    questIndex: 0
     choices:
     - Sounds interesting.
     nextDialogueIndexes: 08000000
     givesQuest: 01
-  questInProgressIndex: 9
-  questCompletedIndex: 10
-  quest: {fileID: 11400000, guid: a6944eb26b9bd3346aaf3fa6a54b6ad6, type: 2}
+  quests:
+  - questInProgressIndex: 9
+    questCompletedIndex: 10
+    quest: {fileID: 11400000, guid: a6944eb26b9bd3346aaf3fa6a54b6ad6, type: 2}

@@ -22,11 +22,11 @@ MonoBehaviour:
   - OH REALLY? And how would YOU help ME?!
   - "AH, innocent weakling. Leave my house, and take your na\xEFvety with you."
   - Hmm... You have spine, feeble thing. But I advise you to leave.
-  endDialogueLines: 00000000000101
+  endDialogueLines: 00000001000101
   typingSpeed: 0.05
   voiceSound: {fileID: 0}
   voicePitch: 1
-  autoProgressLines: 
+  autoProgressLines: 00000000000000
   autoProgressDelay: 1.5
   choices:
   - dialogueIndex: 1

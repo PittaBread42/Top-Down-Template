@@ -8,7 +8,7 @@ public class QuestController : MonoBehaviour
     private QuestUI questUI;
 
     public List<string> handinQuestIDs = new();
-
+     
     private void Awake()
     {
         if (Instance == null)
@@ -102,7 +102,7 @@ public class QuestController : MonoBehaviour
 
         foreach (QuestObjective questObjective in quest.objectives)
         {
-            if(questObjective.type == ObjectiveType.CollectItem && int.TryParse(questObjective.objectiveID, out int itemID))
+            if (questObjective.type == ObjectiveType.CollectItem && int.TryParse(questObjective.objectiveID, out int itemID))
             {
                 requiredItems[itemID] = questObjective.requiredAmount;
             }

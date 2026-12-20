@@ -16,8 +16,8 @@ MonoBehaviour:
   questName: The Power of Flame
   description: Bring fuel to the flame spirit.
   objectives:
-  - objectiveID: 4
-    description: Collect 20 sticks
+  - description: Collect 20 sticks
     type: 0
+    objectiveID: 4
     requiredAmount: 20
     currentAmount: 0

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c787508901bbaa34da9617247819955e, type: 3}
+  m_Name: Horse
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Horse!
+  npcPortrait: {fileID: -4157973359782060947, guid: 4a34e16bf90c03543b24523ba9cdca8f, type: 3}
+  dialogueLines:
+  - Hello! I'm a horse!
+  - HORSE!
+  endDialogueLines: 0001
+  typingSpeed: 0.05
+  voiceSound: {fileID: 0}
+  voicePitch: 1
+  autoProgressLines: 
+  autoProgressDelay: 1.5
+  choices:
+  - dialogueIndex: 0
+    questIndex: 0
+    choices:
+    - Hello?
+    nextDialogueIndexes: 01000000
+    givesQuest: 
+  quests: []

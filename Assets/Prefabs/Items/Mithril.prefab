@@ -26,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 313235049372891756, guid: 2bd5e4189d879f44badd05d893d3ae81, type: 3}
       propertyPath: sellPriceMultipler
-      value: 0.75
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 1888943129042632724, guid: 2bd5e4189d879f44badd05d893d3ae81, type: 3}
       propertyPath: m_Icon
@@ -34,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1888943129042632724, guid: 2bd5e4189d879f44badd05d893d3ae81, type: 3}
       propertyPath: m_Name
-      value: LocationReached
+      value: Mithril
       objectReference: {fileID: 0}
     - target: {fileID: 2550698360672179911, guid: 2bd5e4189d879f44badd05d893d3ae81, type: 3}
       propertyPath: m_Pivot.x

@@ -16,17 +16,26 @@ public class NPCDialogue : ScriptableObject
 
     public DialogueChoice[] choices;
 
-    public int questInProgressIndex;
-    public int questCompletedIndex;
-    public Quest quest;
+    public QuestList[] quests;
 }
+
 
 [System.Serializable]
 
 public class DialogueChoice
 {
     public int dialogueIndex;
+    public int questIndex;
     public string[] choices;
     public int[] nextDialogueIndexes;
     public bool[] givesQuest;
+}
+
+[System.Serializable]
+
+public class QuestList
+{
+    public int questInProgressIndex;
+    public int questCompletedIndex;
+    public Quest quest;
 }

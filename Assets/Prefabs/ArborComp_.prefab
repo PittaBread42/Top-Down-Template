@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2304245799106390325}
   - component: {fileID: 1570219249075525132}
   - component: {fileID: 2525788763272689116}
+  - component: {fileID: 4278341755617100356}
   m_Layer: 0
   m_Name: ArborComp_
   m_TagString: Untagged
@@ -138,3 +139,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &4278341755617100356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 766354611408896434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62602acacb8e66f47af0bf559ce3af0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Completed
+  itemPrefab: {fileID: 766354611408896434}
+  completedSprite: {fileID: 1279792604, guid: 6f7d4ec2baff8994190d55d0565e100a, type: 3}

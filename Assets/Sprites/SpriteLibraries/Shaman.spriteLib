@@ -125,32 +125,6 @@ MonoBehaviour:
       m_SpriteOverride: {fileID: -982904232830982447, guid: 6031840a324f8f542934e0606178f080, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 16
-  - m_Name: Attack
-    m_Hash: 7088141
-    m_CategoryList: []
-    m_OverrideEntries:
-    - m_Name: Attack_0
-      m_Hash: 439940371
-      m_Sprite: {fileID: -7008412969330441016, guid: ea7e9c02f4ed7094097e7a6ba9eca69c, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -7008412969330441016, guid: ea7e9c02f4ed7094097e7a6ba9eca69c, type: 3}
-    - m_Name: Attack_1
-      m_Hash: 759154053
-      m_Sprite: {fileID: -7763475090823894447, guid: ea7e9c02f4ed7094097e7a6ba9eca69c, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -7763475090823894447, guid: ea7e9c02f4ed7094097e7a6ba9eca69c, type: 3}
-    - m_Name: Attack_2
-      m_Hash: 875992127
-      m_Sprite: {fileID: -219714249, guid: ea7e9c02f4ed7094097e7a6ba9eca69c, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -219714249, guid: ea7e9c02f4ed7094097e7a6ba9eca69c, type: 3}
-    - m_Name: Attack_3
-      m_Hash: 53585065
-      m_Sprite: {fileID: 1547544005, guid: ea7e9c02f4ed7094097e7a6ba9eca69c, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: 1547544005, guid: ea7e9c02f4ed7094097e7a6ba9eca69c, type: 3}
-    m_FromMain: 0
-    m_EntryOverrideCount: 4
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639325244253319912
+  m_ModificationHash: 639333008519956675
   m_Version: 1

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7364525609075444209}
   - component: {fileID: 672851999470694651}
   - component: {fileID: 573418945583711614}
+  - component: {fileID: 1080782882909909997}
   m_Layer: 0
   m_Name: TerraComp_
   m_TagString: Untagged
@@ -138,3 +139,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1080782882909909997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38761013283626826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62602acacb8e66f47af0bf559ce3af0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Completed
+  itemPrefab: {fileID: 38761013283626826}
+  completedSprite: {fileID: -2100948815, guid: 5e71e430171549341868c7b352de7071, type: 3}

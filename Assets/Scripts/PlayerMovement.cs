@@ -46,7 +46,7 @@ public class Playermovement : MonoBehaviour
 
     }
 
-    void StopMovementAnimations()
+    public void StopMovementAnimations()
     {
         animator.SetBool("isWalking", false);
         animator.SetFloat("lastInputX", moveInput.x);

@@ -31,16 +31,19 @@ MonoBehaviour:
   autoProgressDelay: 1.5
   choices:
   - dialogueIndex: 0
+    questIndex: 0
     choices:
     - Hello...
     nextDialogueIndexes: 01000000
     givesQuest: 
   - dialogueIndex: 1
+    questIndex: 0
     choices:
     - To control.
     - To free.
     nextDialogueIndexes: 0200000003000000
     givesQuest: 0001
-  questInProgressIndex: 4
-  questCompletedIndex: 5
-  quest: {fileID: 11400000, guid: eb5509b18bb83a349955859058eb8942, type: 2}
+  quests:
+  - questInProgressIndex: 4
+    questCompletedIndex: 5
+    quest: {fileID: 11400000, guid: eb5509b18bb83a349955859058eb8942, type: 2}

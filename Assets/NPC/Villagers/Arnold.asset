@@ -17,9 +17,6 @@ MonoBehaviour:
   dialogueLines:
   - Hello! How goes it?
   - 'Wonderful! '
-  - You are a shaman, I see. Would you like to learn about your history?
-  - Shame. We'll speak later then.
-  - Perfect! I'll meet you inside.
   - About magic? Of course.
   - 'There are 5 types of magic in this world: fire, ice, arbor, terra and torment.'
   - Fire magic is easy to control. It's eager to spead and grow.
@@ -39,24 +36,18 @@ MonoBehaviour:
   - 'Torment... actually, don''t touch torment. It''s power is not worth losing your
     soul for... '
   - I've said too much. That's just like me. Farewlell.
-  endDialogueLines: 0000000101000000000000000000000001
+  endDialogueLines: 0001000000000000000000000001
   typingSpeed: 0.075
   voiceSound: {fileID: 0}
   voicePitch: 1
-  autoProgressLines: 0001000000010001000100010001000100
+  autoProgressLines: 0000000001000100010001000100
   autoProgressDelay: 1.5
   choices:
   - dialogueIndex: 0
     choices:
     - Tell me...
     - Great!
-    nextDialogueIndexes: 0500000001000000
-    givesQuest: 
-  - dialogueIndex: 2
-    choices:
-    - Yes!
-    - I'm busy.
-    nextDialogueIndexes: 0400000003000000
+    nextDialogueIndexes: 0200000001000000
     givesQuest: 
   questInProgressIndex: 0
   questCompletedIndex: 0

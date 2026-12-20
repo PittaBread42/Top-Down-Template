@@ -10,7 +10,7 @@ public class MagicUpgrades : MonoBehaviour
     
     private void FireUpgrades()
     {
-        if (fireLevel == 1)
+        if (fireLevel == 3)
         {
             // Apply fire level 1 upgrades
         }
@@ -18,7 +18,7 @@ public class MagicUpgrades : MonoBehaviour
         {
             // Apply fire level 2 upgrades
         }
-        else if (fireLevel == 3)
+        else if (fireLevel == 1)
         {
             // Apply fire level 3 upgrades
         }
@@ -26,7 +26,7 @@ public class MagicUpgrades : MonoBehaviour
 
     private void IceUpgrades()
     {
-        if (iceLevel == 1)
+        if (iceLevel == 3)
         {
             // Apply ice level 1 upgrades
         }
@@ -34,7 +34,7 @@ public class MagicUpgrades : MonoBehaviour
         {
             // Apply ice level 2 upgrades
         }
-        else if (iceLevel == 3)
+        else if (iceLevel == 1)
         {
             // Apply ice level 3 upgrades
         }
@@ -42,7 +42,7 @@ public class MagicUpgrades : MonoBehaviour
 
     private void ArborUpgrades()
     {
-        if (arborLevel == 1)
+        if (arborLevel == 3)
         {
             // Apply arbor level 1 upgrades
         }
@@ -50,7 +50,7 @@ public class MagicUpgrades : MonoBehaviour
         {
             // Apply arbor level 2 upgrades
         }
-        else if (arborLevel == 3)
+        else if (arborLevel == 1)
         {
             // Apply arbor level 3 upgrades
         }
@@ -58,7 +58,7 @@ public class MagicUpgrades : MonoBehaviour
 
     private void TerraUpgrades()
     {
-        if (terraLevel == 1)
+        if (terraLevel == 3)
         {
             // Apply terra level 1 upgrades
         }
@@ -66,7 +66,7 @@ public class MagicUpgrades : MonoBehaviour
         {
             // Apply terra level 2 upgrades
         }
-        else if (terraLevel == 3)
+        else if (terraLevel == 1)
         {
             // Apply terra level 3 upgrades
         }
@@ -74,7 +74,7 @@ public class MagicUpgrades : MonoBehaviour
 
     private void TormentUpgrades()
     {
-        if (tormentLevel == 1)
+        if (tormentLevel == 3)
         {
             // Apply torment level 1 upgrades
         }
@@ -82,7 +82,7 @@ public class MagicUpgrades : MonoBehaviour
         {
             // Apply torment level 2 upgrades
         }
-        else if (tormentLevel == 3)
+        else if (tormentLevel == 1)
         {
             // Apply torment level 3 upgrades
         }

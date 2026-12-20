@@ -55,6 +55,8 @@ MonoBehaviour:
     quantity: 5
   - itemID: 3
     quantity: 10
+  - itemID: 4
+    quantity: 3
 --- !u!212 &7089735928742115352
 SpriteRenderer:
   serializedVersion: 2
