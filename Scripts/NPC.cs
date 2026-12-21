@@ -7,9 +7,9 @@ using UnityEngine.UI;
 public class NPC : MonoBehaviour, IInteractable
 {
     public NPCDialogue dialogueData;
-    public QuestList quests;
     private DialogueController dialogueUI;
     private int dialogueIndex;
+    private int questIndex;
     private bool isTyping, isDialogueActive;
 
     private enum QuestState { NotStarted, InProgress, Completed }
@@ -44,17 +44,25 @@ public class NPC : MonoBehaviour, IInteractable
     {
         SyncQuestState();
 
-        if (questState == QuestState.NotStarted)
+        dialogueIndex = 0;
+
+        if (dialogueData.quests != null &&
+            questIndex >= 0 &&
+            questIndex < dialogueData.quests.Length)
         {
-            dialogueIndex = 0;
-        }
-        else if (questState == QuestState.InProgress)
-        {
-            dialogueIndex = quests.questInProgressIndex;
-        }
-        else if (questState == QuestState.Completed)
-        {
-            dialogueIndex = quests.questCompletedIndex;
+            QuestList selectedQuest = dialogueData.quests[questIndex];
+
+            if (selectedQuest != null)
+            {
+                if (questState == QuestState.InProgress)
+                {
+                    dialogueIndex = selectedQuest.questInProgressIndex;
+                }
+                else if (questState == QuestState.Completed)
+                {
+                    dialogueIndex = selectedQuest.questCompletedIndex;
+                }
+            }
         }
 
         isDialogueActive = true;
@@ -68,12 +76,26 @@ public class NPC : MonoBehaviour, IInteractable
 
     private void SyncQuestState()
     {
-        if (quests.quest == null) return;
+        if (dialogueData.quests == null ||
+            questIndex < 0 ||
+            questIndex >= dialogueData.quests.Length)
+        {
+            questState = QuestState.NotStarted;
+            return;
+        }
 
-        string questID = quests.quest.questID;
+        QuestList questList = dialogueData.quests[questIndex];
 
+        if (questList == null || questList.quest == null)
+        {
+            questState = QuestState.NotStarted;
+            return;
+        }
 
-        if (QuestController.Instance.IsQuestCompleted(questID) || QuestController.Instance.IsQuestHandedIn(questID))
+        string questID = questList.quest.questID;
+
+        if (QuestController.Instance.IsQuestCompleted(questID) ||
+            QuestController.Instance.IsQuestHandedIn(questID))
         {
             questState = QuestState.Completed;
         }
@@ -149,24 +171,64 @@ public class NPC : MonoBehaviour, IInteractable
     {
         for (int i = 0; i < choice.choices.Length; i++)
         {
+            if (i >= choice.nextDialogueIndexes.Length)
+            {
+                Debug.LogError("Missing next dialogue index!");
+                continue;
+            }
+
             int nextIndex = choice.nextDialogueIndexes[i];
 
             bool givesQuest =
-                i < choice.givesQuest.Length
-                ? choice.givesQuest[i]
-                : false;
+                choice.givesQuest != null &&
+                i < choice.givesQuest.Length &&
+                choice.givesQuest[i];
 
-            dialogueUI.CreateChoiceButton(choice.choices[i], () => ChooseOption(nextIndex, givesQuest));
+            int selectedQuestIndex =
+                choice.questIndexes != null &&
+                i < choice.questIndexes.Length
+                ? choice.questIndexes[i]
+                : -1;
+
+            dialogueUI.CreateChoiceButton(
+                choice.choices[i],
+                () => ChooseOption(nextIndex, givesQuest, selectedQuestIndex)
+            );
         }
     }
 
-    void ChooseOption(int nextIndex, bool givesQuest)
+    void ChooseOption(int nextIndex, bool givesQuest, int selectedQuestIndex)
     {
         if (givesQuest)
         {
-            QuestController.Instance.AcceptQuest(quests.quest);
+            if (dialogueData.quests == null ||
+                selectedQuestIndex < 0 ||
+                selectedQuestIndex >= dialogueData.quests.Length)
+            {
+                Debug.LogError($"Invalid quest index: {selectedQuestIndex}");
+                return;
+            }
+
+            QuestList selectedQuest = dialogueData.quests[selectedQuestIndex];
+
+            if (selectedQuest == null || selectedQuest.quest == null)
+            {
+                Debug.LogError($"No quest assigned at index {selectedQuestIndex}");
+                return;
+            }
+
+            if (QuestController.Instance == null)
+            {
+                Debug.LogError("QuestController is missing!");
+                return;
+            }
+
+            QuestController.Instance.AcceptQuest(selectedQuest.quest);
+
+            questIndex = selectedQuestIndex;
             questState = QuestState.InProgress;
         }
+
         dialogueIndex = nextIndex;
         dialogueUI.ClearChoices();
         DisplayCurrentLine();
@@ -180,13 +242,26 @@ public class NPC : MonoBehaviour, IInteractable
 
     public void EndDialogue()
     {
-        if (questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(quests.quest.questID))
+        if (dialogueData.quests != null &&
+            questIndex >= 0 &&
+            questIndex < dialogueData.quests.Length)
         {
-            HandleQuestCompletion(quests.quest);
+            QuestList selectedQuest = dialogueData.quests[questIndex];
+
+            if (selectedQuest != null &&
+                selectedQuest.quest != null &&
+                questState == QuestState.Completed &&
+                QuestController.Instance != null &&
+                !QuestController.Instance.IsQuestHandedIn(selectedQuest.quest.questID))
+            {
+                HandleQuestCompletion(selectedQuest.quest);
+            }
         }
 
         StopAllCoroutines();
+
         isDialogueActive = false;
+
         dialogueUI.SetDialogueText("");
         dialogueUI.ShowDialogueUI(false);
         PauseController.SetPause(false);
