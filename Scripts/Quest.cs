@@ -9,6 +9,8 @@ public class Quest : ScriptableObject
     public string questID;
     public string questName;
     public string description;
+    public bool upgradesLevel;
+    public string magicType;
     public List<QuestObjective> objectives;
 
     private void OnValidate()
@@ -76,14 +78,14 @@ public class QuestProgress
         {
             //if (obj.type == ObjectiveType.CollectItem)
             //{
-                objectives.Add(new QuestObjective
-                {
-                    objectiveID = obj.objectiveID,
-                    description = obj.description,
-                    type = obj.type,
-                    requiredAmount = obj.requiredAmount,
-                    currentAmount = 0
-                });
+            objectives.Add(new QuestObjective
+            {
+                objectiveID = obj.objectiveID,
+                description = obj.description,
+                type = obj.type,
+                requiredAmount = obj.requiredAmount,
+                currentAmount = 0
+            });
             //}
             //else if (obj.type == ObjectiveType.DefeatEnemy)
             //{
