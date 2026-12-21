@@ -6,6 +6,8 @@ public class QuestController : MonoBehaviour
     public static QuestController Instance { get; private set; }
     public List<QuestProgress> activeQuests = new();
     private QuestUI questUI;
+    private Quest quest;
+    private MagicUpgrades magic;
 
     public List<string> handinQuestIDs = new();
      
@@ -52,6 +54,30 @@ public class QuestController : MonoBehaviour
         else
         {
             Debug.LogError("QuestUI is NULL!");
+        }
+
+        if (quest.upgradesLevel == true)
+        {
+            if(quest.magicType == "fire")
+            {
+                magic.fireLevel += 1;
+            }
+            if (quest.magicType == "ice")
+            {
+                magic.iceLevel += 1;
+            }
+            if (quest.magicType == "arbor")
+            {
+                magic.arborLevel += 1;
+            }
+            if (quest.magicType == "terra")
+            {
+                magic.terraLevel += 1;
+            }
+            if (quest.magicType == "torment")
+            {
+                magic.tormentLevel += 1;
+            }
         }
     }
 
