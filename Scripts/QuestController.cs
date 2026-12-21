@@ -6,7 +6,6 @@ public class QuestController : MonoBehaviour
     public static QuestController Instance { get; private set; }
     public List<QuestProgress> activeQuests = new();
     private QuestUI questUI;
-    private Quest quest;
     private MagicUpgrades magic;
 
     public List<string> handinQuestIDs = new();
@@ -19,6 +18,7 @@ public class QuestController : MonoBehaviour
             Destroy(gameObject);
 
         questUI = FindFirstObjectByType<QuestUI>();
+        magic = FindFirstObjectByType<MagicUpgrades>();
     }
 
     private void Start()
@@ -34,31 +34,16 @@ public class QuestController : MonoBehaviour
     }
 
     public void AcceptQuest(Quest quest)
-    {
+    { 
         if (quest == null)
         {
             Debug.LogError("Cannot accept quest: Quest is NULL!");
             return;
         }
 
-        if (IsQuestActive(quest.questID)) return;
-
-        activeQuests.Add(new QuestProgress(quest));
-
-        CheckInventoryForQuests();
-
-        if (questUI != null)
-        {
-            questUI.UpdateQuestUI();
-        }
-        else
-        {
-            Debug.LogError("QuestUI is NULL!");
-        }
-
         if (quest.upgradesLevel == true)
         {
-            if(quest.magicType == "fire")
+            if (quest.magicType == "fire")
             {
                 magic.fireLevel += 1;
             }
@@ -79,6 +64,22 @@ public class QuestController : MonoBehaviour
                 magic.tormentLevel += 1;
             }
         }
+
+        if (IsQuestActive(quest.questID)) return;
+
+        activeQuests.Add(new QuestProgress(quest));
+
+        CheckInventoryForQuests();
+
+        if (questUI != null)
+        {
+            questUI.UpdateQuestUI();
+        }
+        else
+        {
+            Debug.LogError("QuestUI is NULL!");
+        }
+
     }
 
     public bool IsQuestActive(string questID) => activeQuests.Exists(q => q.QuestID == questID);
