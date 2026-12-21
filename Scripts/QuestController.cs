@@ -33,11 +33,26 @@ public class QuestController : MonoBehaviour
 
     public void AcceptQuest(Quest quest)
     {
+        if (quest == null)
+        {
+            Debug.LogError("Cannot accept quest: Quest is NULL!");
+            return;
+        }
+
         if (IsQuestActive(quest.questID)) return;
+
         activeQuests.Add(new QuestProgress(quest));
 
         CheckInventoryForQuests();
-        questUI.UpdateQuestUI();
+
+        if (questUI != null)
+        {
+            questUI.UpdateQuestUI();
+        }
+        else
+        {
+            Debug.LogError("QuestUI is NULL!");
+        }
     }
 
     public bool IsQuestActive(string questID) => activeQuests.Exists(q => q.QuestID == questID);
