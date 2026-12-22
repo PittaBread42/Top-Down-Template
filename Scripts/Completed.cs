@@ -2,11 +2,14 @@ using UnityEngine;
 
 public class Completed : MonoBehaviour
 {
-
-    public bool IsCompleted { get; private set; }
+    public bool IsCompleted;
     public string CompID { get; private set; }
     public GameObject itemPrefab;
     public Sprite completedSprite;
+    public int magicLevel;
+    public MagicType magicType;
+
+    public enum MagicType { Fire, Ice, Arbor, Terra, Torment }
 
     void Start()
     {
