@@ -11,24 +11,30 @@ public class Completed : MonoBehaviour
 
     public enum MagicType { Fire, Ice, Arbor, Terra, Torment }
 
-    void Start()
+    private SpriteRenderer spriteRenderer;
+
+    private void Awake()
     {
-        CompID ??= GlobalHelper.GenerateUniqueID(gameObject);
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    private void Update()
+    private void Start()
     {
-        if (IsCompleted == true)
+        CompID ??= GlobalHelper.GenerateUniqueID(gameObject);
+
+        if (IsCompleted)
         {
             SetCompleted(true);
         }
-
     }
+
     public void SetCompleted(bool completed)
     {
-        if (IsCompleted = completed)
+        IsCompleted = completed;
+
+        if (IsCompleted && spriteRenderer != null)
         {
-            GetComponent<SpriteRenderer>().sprite = completedSprite;
+            spriteRenderer.sprite = completedSprite;
         }
     }
 }
