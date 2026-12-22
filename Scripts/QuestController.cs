@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class QuestController : MonoBehaviour
 {
@@ -7,7 +8,7 @@ public class QuestController : MonoBehaviour
     public List<QuestProgress> activeQuests = new();
     private QuestUI questUI;
     private MagicUpgrades magic;
-    private Completed comp;
+    private Completed[] comps;
 
     public List<string> handinQuestIDs = new();
      
@@ -20,7 +21,7 @@ public class QuestController : MonoBehaviour
 
         questUI = FindFirstObjectByType<QuestUI>();
         magic = FindFirstObjectByType<MagicUpgrades>();
-        comp = FindFirstObjectByType<Completed>();
+        comps = FindObjectsByType<Completed>(FindObjectsSortMode.None);
     }
 
     private void Start()
@@ -53,47 +54,42 @@ public class QuestController : MonoBehaviour
 
     public void LevelUpgrade(Quest quest)
     {
-        if (quest.upgradesLevel == true)
+        if (!quest.upgradesLevel) return;
+
+        int newLevel = 0;
+
+        switch (quest.magicType)
         {
-            if (quest.magicType == MagicType.Fire)
+            case MagicType.Fire:
+                magic.fireLevel++;
+                newLevel = magic.fireLevel;
+                break;
+
+            case MagicType.Ice:
+                magic.iceLevel++;
+                newLevel = magic.iceLevel;
+                break;
+
+            case MagicType.Arbor:
+                magic.arborLevel++;
+                newLevel = magic.arborLevel;
+                break;
+
+            case MagicType.Terra:
+                magic.terraLevel++;
+                newLevel = magic.terraLevel;
+                break;
+
+            default:
+                return;
+        }
+
+        foreach (Completed comp in comps)
+        {
+            if (comp.magicType.ToString() == quest.magicType.ToString()
+                && comp.magicLevel == newLevel)
             {
-                magic.fireLevel += 1;
-                if (comp.magicType == Completed.MagicType.Fire && comp.magicLevel == magic.fireLevel)
-                {
-                    comp.IsCompleted = true;
-                }
-            }
-            if (quest.magicType == MagicType.Ice)
-            {
-                magic.iceLevel += 1;
-                if (comp.magicType == Completed.MagicType.Ice && comp.magicLevel == magic.iceLevel)
-                {
-                    comp.IsCompleted = true;
-                }
-            }
-            if (quest.magicType == MagicType.Arbor)
-            {
-                magic.arborLevel += 1;
-                if (comp.magicType == Completed.MagicType.Arbor && comp.magicLevel == magic.arborLevel)
-                {
-                    comp.IsCompleted = true;
-                }
-            }
-            if (quest.magicType == MagicType.Terra)
-            {
-                magic.terraLevel += 1;
-                if (comp.magicType == Completed.MagicType.Terra && comp.magicLevel == magic.terraLevel)
-                {
-                    comp.IsCompleted = true;
-                }
-            }
-            if (quest.magicType == MagicType.Torment)
-            {
-                magic.tormentLevel += 1;
-                if (comp.magicType == Completed.MagicType.Torment && comp.magicLevel == magic.tormentLevel)
-                {
-                    comp.IsCompleted = true;
-                }
+                comp.SetCompleted(true);
             }
         }
     }
@@ -139,6 +135,8 @@ public class QuestController : MonoBehaviour
         QuestProgress questProgress = activeQuests.Find(q => q.QuestID == questID);
         if (questProgress != null)
         {
+            LevelUpgrade(questProgress.quest);
+
             handinQuestIDs.Add(questID);
             activeQuests.Remove(questProgress);
             questUI.UpdateQuestUI();
