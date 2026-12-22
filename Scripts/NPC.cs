@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class NPC : MonoBehaviour, IInteractable
 {
     public NPCDialogue dialogueData;
+    private Completed completed;
     private DialogueController dialogueUI;
     private int dialogueIndex;
     private int questIndex;
@@ -224,7 +225,6 @@ public class NPC : MonoBehaviour, IInteractable
             }
 
             QuestController.Instance.AcceptQuest(selectedQuest.quest);
-            QuestController.Instance.LevelUpgrade(selectedQuest.quest);
 
             questIndex = selectedQuestIndex;
             questState = QuestState.InProgress;
@@ -248,6 +248,7 @@ public class NPC : MonoBehaviour, IInteractable
             questIndex < dialogueData.quests.Length)
         {
             QuestList selectedQuest = dialogueData.quests[questIndex];
+            Completed comp = completed;
 
             if (selectedQuest != null &&
                 selectedQuest.quest != null &&
