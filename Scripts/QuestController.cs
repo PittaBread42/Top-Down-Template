@@ -36,12 +36,23 @@ public class QuestController : MonoBehaviour
     }
 
     public void AcceptQuest(Quest quest)
-    { 
+    {
         if (quest == null)
         {
             return;
         }
 
+        if (IsQuestActive(quest.questID)) return;
+
+        activeQuests.Add(new QuestProgress(quest));
+
+        CheckInventoryForQuests();
+
+        questUI.UpdateQuestUI();
+    }
+
+    public void LevelUpgrade(Quest quest)
+    {
         if (quest.upgradesLevel == true)
         {
             if (quest.magicType == MagicType.Fire)
@@ -85,14 +96,6 @@ public class QuestController : MonoBehaviour
                 }
             }
         }
-
-        if (IsQuestActive(quest.questID)) return;
-
-        activeQuests.Add(new QuestProgress(quest));
-
-        CheckInventoryForQuests();
-
-        questUI.UpdateQuestUI();
     }
 
     public bool IsQuestActive(string questID) => activeQuests.Exists(q => q.QuestID == questID);
@@ -133,11 +136,11 @@ public class QuestController : MonoBehaviour
             return;
         }
 
-        QuestProgress quest = activeQuests.Find(q => q.QuestID == questID);
-        if (quest != null)
+        QuestProgress questProgress = activeQuests.Find(q => q.QuestID == questID);
+        if (questProgress != null)
         {
             handinQuestIDs.Add(questID);
-            activeQuests.Remove(quest);
+            activeQuests.Remove(questProgress);
             questUI.UpdateQuestUI();
         }
 
