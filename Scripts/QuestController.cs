@@ -7,6 +7,7 @@ public class QuestController : MonoBehaviour
     public List<QuestProgress> activeQuests = new();
     private QuestUI questUI;
     private MagicUpgrades magic;
+    private Completed comp;
 
     public List<string> handinQuestIDs = new();
      
@@ -19,6 +20,7 @@ public class QuestController : MonoBehaviour
 
         questUI = FindFirstObjectByType<QuestUI>();
         magic = FindFirstObjectByType<MagicUpgrades>();
+        comp = FindFirstObjectByType<Completed>();
     }
 
     private void Start()
@@ -42,25 +44,45 @@ public class QuestController : MonoBehaviour
 
         if (quest.upgradesLevel == true)
         {
-            if (quest.magicType == "fire")
+            if (quest.magicType == MagicType.Fire)
             {
                 magic.fireLevel += 1;
+                if (comp.magicType == Completed.MagicType.Fire && comp.magicLevel == magic.fireLevel)
+                {
+                    comp.IsCompleted = true;
+                }
             }
-            if (quest.magicType == "ice")
+            if (quest.magicType == MagicType.Ice)
             {
                 magic.iceLevel += 1;
+                if (comp.magicType == Completed.MagicType.Ice && comp.magicLevel == magic.iceLevel)
+                {
+                    comp.IsCompleted = true;
+                }
             }
-            if (quest.magicType == "arbor")
+            if (quest.magicType == MagicType.Arbor)
             {
                 magic.arborLevel += 1;
+                if (comp.magicType == Completed.MagicType.Arbor && comp.magicLevel == magic.arborLevel)
+                {
+                    comp.IsCompleted = true;
+                }
             }
-            if (quest.magicType == "terra")
+            if (quest.magicType == MagicType.Terra)
             {
                 magic.terraLevel += 1;
+                if (comp.magicType == Completed.MagicType.Terra && comp.magicLevel == magic.terraLevel)
+                {
+                    comp.IsCompleted = true;
+                }
             }
-            if (quest.magicType == "torment")
+            if (quest.magicType == MagicType.Torment)
             {
                 magic.tormentLevel += 1;
+                if (comp.magicType == Completed.MagicType.Torment && comp.magicLevel == magic.tormentLevel)
+                {
+                    comp.IsCompleted = true;
+                }
             }
         }
 
