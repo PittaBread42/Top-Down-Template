@@ -10,7 +10,7 @@ public class Quest : ScriptableObject
     public string questName;
     public string description;
     public bool upgradesLevel;
-    public string magicType;
+    public MagicType magicType;
     public List<QuestObjective> objectives;
 
     private void OnValidate()
@@ -21,6 +21,8 @@ public class Quest : ScriptableObject
         }
     }
 }
+
+public enum  MagicType { Fire, Ice, Arbor, Terra, Torment }
 
 [System.Serializable]
 public class QuestObjective
