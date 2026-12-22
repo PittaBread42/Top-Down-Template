@@ -37,7 +37,6 @@ public class QuestController : MonoBehaviour
     { 
         if (quest == null)
         {
-            Debug.LogError("Cannot accept quest: Quest is NULL!");
             return;
         }
 
@@ -71,15 +70,7 @@ public class QuestController : MonoBehaviour
 
         CheckInventoryForQuests();
 
-        if (questUI != null)
-        {
-            questUI.UpdateQuestUI();
-        }
-        else
-        {
-            Debug.LogError("QuestUI is NULL!");
-        }
-
+        questUI.UpdateQuestUI();
     }
 
     public bool IsQuestActive(string questID) => activeQuests.Exists(q => q.QuestID == questID);
