@@ -173,6 +173,7 @@ public class NPC : MonoBehaviour, IInteractable
         {
             if (i >= choice.nextDialogueIndexes.Length)
             {
+                Debug.LogError("Missing next dialogue index!");
                 continue;
             }
 
@@ -204,6 +205,7 @@ public class NPC : MonoBehaviour, IInteractable
                 selectedQuestIndex < 0 ||
                 selectedQuestIndex >= dialogueData.quests.Length)
             {
+                Debug.LogError($"Invalid quest index: {selectedQuestIndex}");
                 return;
             }
 
@@ -211,15 +213,18 @@ public class NPC : MonoBehaviour, IInteractable
 
             if (selectedQuest == null || selectedQuest.quest == null)
             {
+                Debug.LogError($"No quest assigned at index {selectedQuestIndex}");
                 return;
             }
 
             if (QuestController.Instance == null)
             {
+                Debug.LogError("QuestController is missing!");
                 return;
             }
 
             QuestController.Instance.AcceptQuest(selectedQuest.quest);
+            QuestController.Instance.LevelUpgrade(selectedQuest.quest);
 
             questIndex = selectedQuestIndex;
             questState = QuestState.InProgress;
