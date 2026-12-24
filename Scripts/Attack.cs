@@ -2,16 +2,13 @@ using UnityEngine;
 
 public class Attack : MonoBehaviour
 {
-    private HarmfulDictionary harmDictionary;
-
     public int power = 2;
     public float playerRange = 1.5f;
+
     private Animator animator;
-    private Collider2D collision;
 
     void Start()
     {
-        harmDictionary = FindFirstObjectByType<HarmfulDictionary>();
         animator = GetComponent<Animator>();
         animator.SetBool("isAttacking", false);
     }
@@ -20,31 +17,56 @@ public class Attack : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            Attacking(collision);
-            animator.SetBool("isAttacking", false);
+            Attacking();
         }
-    } 
+    }
 
-    public void Attacking(Collider2D collision)
+    public void Attacking()
     {
         animator.SetBool("isAttacking", true);
 
-        if (EnemyInRange(collision))
+        Collider2D[] enemies = Physics2D.OverlapCircleAll(
+            transform.position,
+            playerRange
+        );
+
+        foreach (Collider2D enemy in enemies)
         {
-            Health health = GetComponent<Health>();
-            health.TakeDamage(power);
+            if (enemy.transform.root == transform.root)
+            {
+                continue;
+            }
+
+            if (EnemyInRange(enemy))
+            {
+                Health health = enemy.GetComponent<Health>();
+
+                health.TakeDamage();
+            }
         }
     }
 
     bool EnemyInRange(Collider2D collision)
     {
-        if (collision.gameObject.GetComponent<Health>().currentHealth > 0)
+        Health health = collision.GetComponent<Health>();
+
+        if (health != null && health.currentHealth > 0)
         {
+            Debug.Log("Enemy in range!");
             return true;
         }
-        else
-        {
-            return false;
-        }
+
+        return false;
+    }
+
+    public void StopAttacking()
+    {
+        animator.SetBool("isAttacking", false);
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, playerRange);
     }
 }
