@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Attack : MonoBehaviour
 {
-    public int power = 2;
+    public int power = 1;
     public float playerRange = 1.5f;
 
     private Animator animator;
@@ -41,7 +41,10 @@ public class Attack : MonoBehaviour
             {
                 Health health = enemy.GetComponent<Health>();
 
-                health.TakeDamage();
+                if (health != null)
+                {
+                    health.TakeDamage(power);
+                }
             }
         }
     }
