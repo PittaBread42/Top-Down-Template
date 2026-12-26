@@ -1,11 +1,11 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.Rendering;
 
 public class Health : MonoBehaviour
 {
     public int maxHealth = 5;
     public int currentHealth;
-    public bool healthChanged = false;
     public bool damageTaken = false;
     public bool healthRegained = false;
 
@@ -21,37 +21,34 @@ public class Health : MonoBehaviour
 
     void Update()
     {
-        if (healthChanged == true)
+        if (damageTaken == true)
         {
-            if (damageTaken == true)
-            {
-                TakeDamage();
-                damageTaken = false;
-            }
-            else if (healthRegained == true)
-            {
-                RegainHealth();
-                healthRegained = false;
-            }
-            UpdateHealth();
+            TakeDamage();
+            damageTaken = false;
         }
+        else if (healthRegained == true)
+        {
+            RegainHealth();
+            healthRegained = false;
+        }
+        UpdateHealth();
     }
 
-    public void TakeDamage()
+    public void TakeDamage(int damage = 1)
     {
-        if (currentHealth > 0)
-        {
-            currentHealth -= 1;
-            healthChanged = true;
-            damageTaken = true;
-        }
-        else if (currentHealth == 0)
+        if (dead)
+            return;
+
+        currentHealth -= damage;
+        currentHealth = Mathf.Max(currentHealth, 0);
+
+        UpdateHealth();
+
+        if (currentHealth == 0)
         {
             dead = true;
-            //Dead(collision);
-            dead = false;
+            Debug.Log(gameObject.name + " has died!");
         }
-
     }
 
     public void RegainHealth()
@@ -59,7 +56,6 @@ public class Health : MonoBehaviour
         if (currentHealth < maxHealth)
         {
             currentHealth += 1;
-            healthChanged = true;
             healthRegained = true;
         }
     }
