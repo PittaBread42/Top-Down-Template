@@ -26,7 +26,8 @@ NIY = Not implemented yet (it's not currently used in the game)
 - Quest System
 - Entering Buildings with a fade transition
 - Buying and selling items
-- A health measurement (currently text)
+- A health display (currently text)
+- Damage to both player and specific NPCs
 
 **Building Process**
 
