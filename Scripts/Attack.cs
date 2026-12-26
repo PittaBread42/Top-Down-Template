@@ -1,3 +1,6 @@
+using System.Collections;
+using System.Threading;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class Attack : MonoBehaviour
@@ -17,11 +20,11 @@ public class Attack : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            Attacking();
+            StartCoroutine(Attacking());
         }
     }
 
-    public void Attacking()
+    IEnumerator Attacking()
     {
         animator.SetBool("isAttacking", true);
 
@@ -47,6 +50,9 @@ public class Attack : MonoBehaviour
                 }
             }
         }
+        yield return new WaitForSeconds(0.01f);
+
+        animator.SetBool("isAttacking", false);
     }
 
     bool EnemyInRange(Collider2D collision)
@@ -60,16 +66,5 @@ public class Attack : MonoBehaviour
         }
 
         return false;
-    }
-
-    public void StopAttacking()
-    {
-        animator.SetBool("isAttacking", false);
-    }
-
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, playerRange);
     }
 }
