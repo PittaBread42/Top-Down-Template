@@ -1,6 +1,6 @@
 using UnityEngine;
 using TMPro;
-using UnityEngine.Rendering;
+using System.Collections;
 
 public class Health : MonoBehaviour
 {
@@ -10,13 +10,25 @@ public class Health : MonoBehaviour
     public bool healthRegained = false;
 
     public bool dead;
+    private SpriteRenderer spriteRenderer;
 
     public TMP_Text healthLabel;
 
+    public Color damageColour = Color.red;
+    public float flashDuration = 0.2f;
+
+    private Color originalColour;
+
     private void Start()
     {
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         currentHealth = maxHealth;
         UpdateHealth();
+
+        if (spriteRenderer != null)
+        {
+            originalColour = spriteRenderer.color;
+        }
     }
 
     void Update()
@@ -49,6 +61,22 @@ public class Health : MonoBehaviour
             dead = true;
             Debug.Log(gameObject.name + " has died!");
         }
+
+        if (spriteRenderer != null)
+        {
+            StartCoroutine(DamageFlash());
+        }
+
+        Debug.LogError("Taking damage");
+    }
+
+    private IEnumerator DamageFlash()
+    {
+        spriteRenderer.color = damageColour;
+
+        yield return new WaitForSeconds(flashDuration);
+
+        spriteRenderer.color = originalColour;
     }
 
     public void RegainHealth()
