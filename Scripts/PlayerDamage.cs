@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class PlayerDamage : MonoBehaviour
 {
@@ -10,8 +11,13 @@ public class PlayerDamage : MonoBehaviour
     public int damageAmount = 1;
 
     [Header("Knockback Settings")]
-    public float knockbackForce = 5f;
+    public float knockbackForce = 8f;
 
+    [Header("Visual Effects")]
+    public Color damageColour = Color.red;
+    public float flashDuration = 0.2f;
+
+    private Color originalColour;
     private float nextDamageTime;
 
     void Start()
@@ -33,33 +39,34 @@ public class PlayerDamage : MonoBehaviour
     private void TryTakeDamage(GameObject attacker)
     {
         if (health == null)
-        {
-            Debug.LogWarning("Player has no Health component!");
             return;
-        }
 
         Harm harm = attacker.GetComponentInParent<Harm>();
 
-        if (harm == null) return;
-        if (Time.time < nextDamageTime) return;
+        if (harm == null)
+            return;
 
-        if (health.dead || health.currentHealth <= 0) return;
+        if (Time.time < nextDamageTime)
+            return;
+
+        if (health.dead || health.currentHealth <= 0)
+            return;
 
         health.TakeDamage(damageAmount);
 
         nextDamageTime = Time.time + damageCooldown;
 
         ApplyKnockback(harm.transform.position);
-
-        Debug.Log("Player damaged by: " + attacker.name);
     }
 
     private void ApplyKnockback(Vector3 attackerPosition)
     {
-        if (rb == null) return;
+        if (rb == null)
+            return;
 
         Vector2 direction =
-            (transform.position - attackerPosition).normalized;
+            ((Vector2)transform.position -
+             (Vector2)attackerPosition).normalized;
 
         rb.AddForce(
             direction * knockbackForce,
