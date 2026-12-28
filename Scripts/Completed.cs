@@ -36,5 +36,10 @@ public class Completed : MonoBehaviour
         {
             spriteRenderer.sprite = completedSprite;
         }
+
+        if (spriteRenderer == null)
+        {
+            Destroy(itemPrefab);
+        }
     }
 }
