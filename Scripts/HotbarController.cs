@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class HotbarController : MonoBehaviour
 {
@@ -11,6 +12,11 @@ public class HotbarController : MonoBehaviour
     private ItemDictionary itemDictionary;
 
     private Key[] hotbarKeys;
+
+    public Color selectedColour = Color.yellow;
+    public Color normalColour = Color.white;
+
+    private int selectedSlot = -1;
 
     private void Awake()
     {
@@ -25,10 +31,14 @@ public class HotbarController : MonoBehaviour
 
     void Update()
     {
+        if (Keyboard.current == null)
+            return;
+
         for (int i = 0; i < slotCount; i++)
         {
             if (Keyboard.current[hotbarKeys[i]].wasPressedThisFrame)
             {
+                SelectKey(i);
                 UseItemInSlot(i);
             }
         }
@@ -87,5 +97,26 @@ public class HotbarController : MonoBehaviour
                 }
             }
         }
+    }
+
+    public void SelectKey(int index)
+    {
+        if (index < 0 || index >= hotbarPanel.transform.childCount)
+            return;
+
+        if (selectedSlot >= 0 && selectedSlot < hotbarPanel.transform.childCount)
+        {
+            Image previousImage = hotbarPanel.transform.GetChild(selectedSlot).GetComponent<Image>();
+
+            if (previousImage != null)
+                previousImage.color = normalColour;
+        }
+
+        Image selectedImage = hotbarPanel.transform.GetChild(index).GetComponent<Image>();
+
+        if (selectedImage != null)
+            selectedImage.color = selectedColour;
+
+        selectedSlot = index;
     }
 }
