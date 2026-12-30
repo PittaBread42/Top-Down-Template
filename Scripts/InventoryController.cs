@@ -1,6 +1,7 @@
-using UnityEngine;
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
+using UnityEditorInternal.Profiling.Memory.Experimental;
+using UnityEngine;
 
 public class InventoryController : MonoBehaviour
 {
@@ -139,6 +140,7 @@ public class InventoryController : MonoBehaviour
                 {
                     GameObject item = Instantiate(itemPrefab, slot.transform);
                     item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                    item.transform.localScale = new Vector3(2.5f, 2.5f, 1.0f);
 
                     Item itemComponent = item.GetComponent<Item>();
                     if (itemComponent != null && data.quantity > 1)
