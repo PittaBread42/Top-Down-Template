@@ -82,7 +82,7 @@ public class InventoryController : MonoBehaviour
             if (slot != null && slot.currentItem == null)
             {
                 GameObject newItem = Instantiate(itemPrefab, slot.transform);
-                newItem.transform.localScale = new Vector3(2.0f, 2.0f, 1.0f);
+                newItem.transform.localScale = new Vector3(2.5f, 2.5f, 1.0f);
                 newItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
                 slot.currentItem = newItem;
                 RebuildItemCounts();
