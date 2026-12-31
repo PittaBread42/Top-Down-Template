@@ -64,7 +64,8 @@ public class Attack : MonoBehaviour
 
         if(specials == true && specials.playerDamage > 0)
         {
-            Health heath = player.GetComponent<Health>(); //player?
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            Health heath = player.GetComponent<Health>(); 
             player.TakeDamage(playerDamage);
         }
 
