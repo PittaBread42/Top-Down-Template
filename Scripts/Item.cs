@@ -94,9 +94,7 @@ public class Item : MonoBehaviour
 
         health.RegainHealth(food.healthBonus);  
 
-        //for duration 
-        attack.power += powerIncrease;
-
+        attack.power += powerIncrease; // for duration
     }
     
     public void GainResource(Tool tool, Collider2D collision)
@@ -115,9 +113,8 @@ public class Item : MonoBehaviour
             { 
                 GameObject droppedItem = Instantiate(gameObject, dropPosition, Quaternion.identity);
             }
-        }
-        
-    }
+        } 
+    } 
 
     public void AWWeapon(Weapon weapon) //attack with weapon
     {
