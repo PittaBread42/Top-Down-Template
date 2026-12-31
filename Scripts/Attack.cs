@@ -7,6 +7,7 @@ public class Attack : MonoBehaviour
 {
     public int power = 1;
     public float playerRange = 1.5f;
+    public bool specials = false; 
 
     private Animator animator;
 
@@ -15,15 +16,15 @@ public class Attack : MonoBehaviour
         animator = GetComponent<Animator>();
         animator.SetBool("isAttacking", false);
     }
-
+ 
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Space))
-        {
+        { 
             StartCoroutine(Attacking());
         }
     }
-
+   
     IEnumerator Attacking()
     {
         animator.SetBool("isAttacking", true);
@@ -39,17 +40,34 @@ public class Attack : MonoBehaviour
             {
                 continue;
             }
-
+  
             if (EnemyInRange(enemy))
             {
                 Health health = enemy.GetComponent<Health>();
+                Specials special = gameObject.GetComponent<Specials>(); //gameObject?
 
                 if (health != null)
                 {
-                    health.TakeDamage(power);
+                    if(specials == false)
+                    {
+                        health.TakeDamage(power);
+                    }
+                    else
+                    {  
+                        health.power += special.damage;
+                        health.TakeDamage(power);   
+                    }
+                    
                 }
             }
         }
+
+        if(specials == true && specials.playerDamage > 0)
+        {
+            Health heath = player.GetComponent<Health>(); //player?
+            player.TakeDamage(playerDamage);
+        }
+
         yield return new WaitForSeconds(0.01f);
 
         animator.SetBool("isAttacking", false);
@@ -59,8 +77,8 @@ public class Attack : MonoBehaviour
     {
         Health health = collision.GetComponent<Health>();
 
-        if (health != null && health.currentHealth > 0)
-        {
+        if (health != null && health.currentHealth > 0)  
+        { 
             Debug.Log("Enemy in range!");
             return true;
         }
