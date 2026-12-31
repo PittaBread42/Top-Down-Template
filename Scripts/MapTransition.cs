@@ -9,16 +9,18 @@ public class MapTransition : MonoBehaviour
     [SerializeField] Transform teleportTargetPosition;
 
     enum Direction { up, down, left, right, teleport };
-
-    private MapArea map;
+ 
+    private MapArea map; 
     private PlayerMovement move;
     private Health health;
+    private Attack attack;
 
     void Start()
     {
         map = GetComponent<MapArea>();
         move = GetComponent<PlayerMovement>();
         health = GetComponent<Health>();
+        attack = GetComponent<Attack>();
     }
 
     private void Awake()
@@ -56,6 +58,7 @@ public class MapTransition : MonoBehaviour
                 Debug.LogError("Cherry");
                 move.moveSpeed = 4.5f; 
                 health.shield = true;
+                attack.playerRange += 0.5f;
                 break;
 
             case AreaType.windy:
