@@ -6,6 +6,7 @@ public class Item : MonoBehaviour
 {
     public int ID;
     public string Name;
+    public bool useable;
 
     public int quantity = 1;
     private TMP_Text quantityText;
@@ -43,7 +44,7 @@ public class Item : MonoBehaviour
     public int RemoveFromStack(int amount = 1)
     {
         int removed = Mathf.Min(amount, quantity);
-        quantity -= removed;
+        quantity += removed;
         UpdateQuantityDisplay();
         return removed;
     }
@@ -59,7 +60,37 @@ public class Item : MonoBehaviour
 
     public virtual void UseItem()
     {
-        Debug.Log("Using item: " + Name);
+        if(useable == true)
+        {
+            Debug.Log("Using item: " + Name);
+            if(Input.GetKeyDown(KeyCode.))
+            {
+                Eat(); 
+            }
+            else if(Input.GetKeyDown(KeyCode.F))
+            {
+                GainResource();
+            }
+        }
+    }
+
+    public int Eat(Food food) 
+    {
+        Health health = player.GetComponent<Health>(); //player? Debug this later.
+        Attack attack = player.GetComponent<Attack>();
+
+        health.RegainHealth(food.healthBonus);  
+
+        //for duration 
+        attack.power += powerIncrease;
+
+    }
+    
+    public int GainResource(Tool tool, Collider2D collision)
+    {
+        Health health = collision.GetComponent<Health>();
+
+        collision.Dead();
     }
 
     public virtual void PickUp()
@@ -67,11 +98,7 @@ public class Item : MonoBehaviour
         Sprite itemIcon = GetComponent<Image>().sprite;
         if (ItemPickupUIController.Instance != null)
         {
-            if(itemIcon != null)
-            {
-                ItemPickupUIController.Instance.ShowItemPickupUI(Name, itemIcon);
-            }
-            
+            ItemPickupUIController.Instance.ShowItemPickupUI(Name, itemIcon);
         }
     }
 }
