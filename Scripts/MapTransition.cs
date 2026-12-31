@@ -11,10 +11,14 @@ public class MapTransition : MonoBehaviour
     enum Direction { up, down, left, right, teleport };
 
     private MapArea map;
+    private PlayerMovement move;
+    private Health health;
 
     void Start()
     {
         map = GetComponent<MapArea>();
+        move = GetComponent<PlayerMovement>();
+        health = GetComponent<Health>();
     }
 
     private void Awake()
@@ -49,11 +53,14 @@ public class MapTransition : MonoBehaviour
         switch(map.areaType)
         {
             case AreaType.cherry:
-                moveSpeed = 4.5f;
+                Debug.LogError("Cherry");
+                move.moveSpeed = 4.5f; 
+                health.shield = true;
                 break;
 
             case AreaType.windy:
-                moveSpeed = 3f;
+                Debug.LogError("Windy");
+                move.moveSpeed = 3f;
                 break;
         }
     }       
