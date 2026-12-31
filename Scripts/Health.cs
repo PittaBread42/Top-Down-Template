@@ -48,6 +48,12 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int damage = 1)
     {
+        if(shield == true)
+        {
+            shield == false;
+            return;
+        }
+
         if (dead)
             return;
 
@@ -79,11 +85,11 @@ public class Health : MonoBehaviour
         spriteRenderer.color = originalColour;
     }
 
-    public void RegainHealth()
+    public void RegainHealth(int healthBonus)
     {
         if (currentHealth < maxHealth)
         {
-            currentHealth += 1;
+            currentHealth += healthBonus;
             healthRegained = true;
         }
     }
