@@ -10,6 +10,13 @@ public class MapTransition : MonoBehaviour
 
     enum Direction { up, down, left, right, teleport };
 
+    private MapArea map;
+
+    void Start()
+    {
+        map = GetComponent<MapArea>();
+    }
+
     private void Awake()
     {
         confiner = FindFirstObjectByType<CinemachineConfiner2D>();
@@ -20,7 +27,7 @@ public class MapTransition : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             FadeTransition(collision.gameObject);
-
+        
             MapController_Manual.Instance?.HighlightArea(mapBoundary.name);
             MapController_Dynamic.Instance?.UpdateCurrentArea(mapBoundary.name);
         }
@@ -38,16 +45,27 @@ public class MapTransition : MonoBehaviour
         await ScreenFader.Instance.FadeIn();
 
         PauseController.SetPause(false);
-    }
+
+        switch(map.areaType)
+        {
+            case AreaType.cherry:
+                moveSpeed = 4.5f;
+                break;
+
+            case AreaType.windy:
+                moveSpeed = 3f;
+                break;
+        }
+    }       
 
     private void updatePlayerPosition(GameObject player)
     {
-        if (direction == Direction.teleport)
+        if(direction == Direction.teleport)
         {
             player.transform.position = teleportTargetPosition.position;
             return;
         }
-
+ 
         Vector3 newPos = player.transform.position;
 
         switch (direction)
