@@ -10,6 +10,7 @@ public class Item : MonoBehaviour
 
     public int quantity = 1;
     private TMP_Text quantityText;
+    private Attack attack;
 
     public int buyPrice = 10;
     [Range(0, 1)]
@@ -18,6 +19,7 @@ public class Item : MonoBehaviour
     private void Awake()
     {
         quantityText = GetComponentInChildren<TMP_Text>();
+        attack = GetComponent<Attack>();
         UpdateQuantityDisplay();
     }
 
@@ -62,21 +64,32 @@ public class Item : MonoBehaviour
     {
         if(useable == true)
         {
+            Slot slot = hotbarPanel.transform.GetChild(index).GetComponent<Slot>();
+            Item item = slot.currentItem;
+
             Debug.Log("Using item: " + Name);
-            if(Input.GetKeyDown(KeyCode.))
+            if(Input.GetKeyDown(KeyCode.F)) 
             {
-                Eat(); 
-            }
-            else if(Input.GetKeyDown(KeyCode.F))
-            {
-                GainResource();
+                if(item.GetComponent<Food>() == true) //??? - How to check if an item possesses a script?
+                {
+                    Eat(Food);
+                }
+                else if(item.GetComponent<Tool>() == true)
+                {
+                    GainResource(Tool, Collider2D); //Collider2D?
+                }
+                else if(item.GetComponent<Weapon>() == true)
+                {
+                    AWWeapon(Weapon);
+                }
             }
         }
     }
 
-    public int Eat(Food food) 
-    {
-        Health health = player.GetComponent<Health>(); //player? Debug this later.
+    public void Eat(Food food) 
+    { 
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        Health health = player.GetComponent<Health>();
         Attack attack = player.GetComponent<Attack>();
 
         health.RegainHealth(food.healthBonus);  
@@ -86,11 +99,35 @@ public class Item : MonoBehaviour
 
     }
     
-    public int GainResource(Tool tool, Collider2D collision)
+    public void GainResource(Tool tool, Collider2D collision)
     {
         Health health = collision.GetComponent<Health>();
 
         collision.Dead();
+
+        Transform playerTransform = GameObject.FindGameObjectWithTag("Player")?.transform;
+        Vector2 dropOffset = Random.insideUnitCircle.normalized * Random.Range(1f, 2f);
+        Vector2 dropPosition = (Vector2)playerTransform.position + dropOffset;
+
+        if (tool.resourceType == collision.resourceType) // haven't set yet
+        {
+            foreach (Item item in tool.gathered) // readress 'tool.gathered' & is it 'Item'?
+            { 
+                GameObject droppedItem = Instantiate(gameObject, dropPosition, Quaternion.identity);
+            }
+        }
+        
+    }
+
+    public void AWWeapon(Weapon weapon) //attack with weapon
+    {
+        float power = attack.power;
+        attack.power += weapon.damage;
+        float range = attack.playerRange;
+        attack.playerRange = weapon.range;
+        Attacking();
+        attack.power = power;
+        attack.playerRange = range;
     }
 
     public virtual void PickUp()
