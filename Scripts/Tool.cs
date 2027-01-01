@@ -1,7 +1,7 @@
 using UnityEngine;
 
-public class MonoBehaviour : Tool
+public class Tool : MonoBehaviour
 {
-    public enum resourceType { tree, boulder } 
-    public int[] gathered; 
+    public enum resourceType { tree, boulder }
+    public int[] gathered;
 }
