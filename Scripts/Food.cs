@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MonoBehaviour : Food
+public class Food : MonoBehaviour 
 {
     public int healthBonus;
     public Effects[] effects;
