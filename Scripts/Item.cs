@@ -73,32 +73,32 @@ public class Item : MonoBehaviour
 
             Debug.LogError("Using item: " + Name);
 
-           
-            //if (GetComponent<Food>() == true) //??? - How to check if an item possesses a script?
-            //{
-            //    Debug.LogError("Food");
-            //    Eat(food);
-            //}
-            //else if (GetComponent<Tool>() == true)
-            //{
-            //    Debug.LogError("Tool");
-            //    Attack attack = GetComponent<Attack>();
-            //    Collider2D[] enemies = Physics2D.OverlapCircleAll(
-            //        transform.position,
-            //        attack.playerRange
-            //    );
 
-            //    foreach (Collider2D enemy in enemies)
-            //    {
-            //        GainResource(tool, enemy); //Collider2D?
-            //    }
-            //}
-            //else if (GetComponent<Weapon>() == true)
-            //{
-            //    Debug.LogError("Weapon");
-            //    AWWeapon(weapon);
-            //}
-            
+            if (GetComponent<Food>() == true) //??? - How to check if an item possesses a script?
+            {
+                Debug.LogError("Food");
+                Eat(food);
+            }
+            else if (GetComponent<Tool>() == true)
+            {
+                Debug.LogError("Tool");
+                Attack attack = GetComponent<Attack>();
+                Collider2D[] enemies = Physics2D.OverlapCircleAll(
+                    transform.position,
+                    attack.playerRange
+                );
+
+                foreach (Collider2D enemy in enemies)
+                {
+                    GainResource(tool, enemy); //Collider2D?
+                }
+            }
+            else if (GetComponent<Weapon>() == true)
+            {
+                Debug.LogError("Weapon");
+                AWWeapon(weapon);
+            }
+
         }
     }
 
@@ -108,11 +108,12 @@ public class Item : MonoBehaviour
         Health health = player.GetComponent<Health>();
         Attack attack = player.GetComponent<Attack>();
 
-        Effects effects = GetComponent<Effects>();
+        //Effects effects = GetComponent<Effects>();
 
-        health.RegainHealth(food.healthBonus);
+        health.RegainHealth();
+        Destroy(gameObject);
 
-        attack.power += effects.powerIncrease; // for duration
+        //attack.power += effects.powerIncrease; // for duration
     }
 
     public void GainResource(Tool tool, Collider2D collision)
@@ -151,8 +152,8 @@ public class Item : MonoBehaviour
         Sprite itemIcon = GetComponent<Image>().sprite;
         if (ItemPickupUIController.Instance != null)
         {
-            if(itemIcon != null)
-            {
+            if (itemIcon != null)
+            { 
                 ItemPickupUIController.Instance.ShowItemPickupUI(Name, itemIcon);
             }
         }
