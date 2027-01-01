@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEditor;
 
 public class Item : MonoBehaviour
 {
@@ -46,7 +47,7 @@ public class Item : MonoBehaviour
     public int RemoveFromStack(int amount = 1)
     {
         int removed = Mathf.Min(amount, quantity);
-        quantity += removed;
+        quantity -= removed;
         UpdateQuantityDisplay();
         return removed;
     }
@@ -62,67 +63,85 @@ public class Item : MonoBehaviour
 
     public virtual void UseItem()
     {
-        if(useable == true)
+        Debug.LogError("use");
+        if (useable == true)
         {
-            Slot slot = hotbarPanel.transform.GetChild(index).GetComponent<Slot>();
-            Item item = slot.currentItem;
+            Debug.LogError("useable");
+            Food food = GetComponent<Food>();
+            Tool tool = GetComponent<Tool>();
+            Weapon weapon = GetComponent<Weapon>();
 
-            Debug.Log("Using item: " + Name);
-            if(Input.GetKeyDown(KeyCode.F)) 
-            {
-                if(item.GetComponent<Food>() == true) //??? - How to check if an item possesses a script?
-                {
-                    Eat(Food);
-                }
-                else if(item.GetComponent<Tool>() == true)
-                {
-                    GainResource(Tool, Collider2D); //Collider2D?
-                }
-                else if(item.GetComponent<Weapon>() == true)
-                {
-                    AWWeapon(Weapon);
-                }
-            }
+            Debug.LogError("Using item: " + Name);
+
+           
+            //if (GetComponent<Food>() == true) //??? - How to check if an item possesses a script?
+            //{
+            //    Debug.LogError("Food");
+            //    Eat(food);
+            //}
+            //else if (GetComponent<Tool>() == true)
+            //{
+            //    Debug.LogError("Tool");
+            //    Attack attack = GetComponent<Attack>();
+            //    Collider2D[] enemies = Physics2D.OverlapCircleAll(
+            //        transform.position,
+            //        attack.playerRange
+            //    );
+
+            //    foreach (Collider2D enemy in enemies)
+            //    {
+            //        GainResource(tool, enemy); //Collider2D?
+            //    }
+            //}
+            //else if (GetComponent<Weapon>() == true)
+            //{
+            //    Debug.LogError("Weapon");
+            //    AWWeapon(weapon);
+            //}
+            
         }
     }
 
-    public void Eat(Food food) 
-    { 
+    public void Eat(Food food)
+    {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         Health health = player.GetComponent<Health>();
         Attack attack = player.GetComponent<Attack>();
 
-        health.RegainHealth(food.healthBonus);  
+        Effects effects = GetComponent<Effects>();
 
-        attack.power += powerIncrease; // for duration
+        health.RegainHealth(food.healthBonus);
+
+        attack.power += effects.powerIncrease; // for duration
     }
-    
+
     public void GainResource(Tool tool, Collider2D collision)
     {
         Health health = collision.GetComponent<Health>();
 
-        collision.Dead();
+        //health.Dead(collision);
 
         Transform playerTransform = GameObject.FindGameObjectWithTag("Player")?.transform;
         Vector2 dropOffset = Random.insideUnitCircle.normalized * Random.Range(1f, 2f);
         Vector2 dropPosition = (Vector2)playerTransform.position + dropOffset;
 
-        if (tool.resourceType == collision.resourceType) // haven't set yet
-        {
-            foreach (Item item in tool.gathered) // readress 'tool.gathered' & is it 'Item'?
-            { 
-                GameObject droppedItem = Instantiate(gameObject, dropPosition, Quaternion.identity);
-            }
-        } 
-    } 
+        //if (tool.resourceType == collision.resourceType) // haven't set yet
+        //{
+        //    foreach (Item item in tool.gathered) // readress 'tool.gathered' & is it 'Item'?
+        //    {
+        //        GameObject droppedItem = Instantiate(gameObject, dropPosition, Quaternion.identity);
+        //    }
+        //}
+    }
 
     public void AWWeapon(Weapon weapon) //attack with weapon
     {
-        float power = attack.power;
+        Attack attack = GetComponent<Attack>();
+        int power = attack.power;
         attack.power += weapon.damage;
         float range = attack.playerRange;
         attack.playerRange = weapon.range;
-        Attacking();
+        //attack.Attacking();
         attack.power = power;
         attack.playerRange = range;
     }
