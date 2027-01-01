@@ -7,7 +7,7 @@ public class Attack : MonoBehaviour
 {
     public int power = 1;
     public float playerRange = 1.5f;
-    public bool specials = false; 
+    public bool specials = false;
 
     private Animator animator;
 
@@ -16,18 +16,19 @@ public class Attack : MonoBehaviour
         animator = GetComponent<Animator>();
         animator.SetBool("isAttacking", false);
     }
- 
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Space))
-        { 
+        {
             StartCoroutine(Attacking());
         }
     }
-   
+
     IEnumerator Attacking()
     {
         animator.SetBool("isAttacking", true);
+        Specials special = gameObject.GetComponent<Specials>(); //gameObject?
 
         Collider2D[] enemies = Physics2D.OverlapCircleAll(
             transform.position,
@@ -40,33 +41,32 @@ public class Attack : MonoBehaviour
             {
                 continue;
             }
-  
+
             if (EnemyInRange(enemy))
             {
                 Health health = enemy.GetComponent<Health>();
-                Specials special = gameObject.GetComponent<Specials>(); //gameObject?
+                
 
                 if (health != null)
                 {
-                    if(specials == false)
+                    if (specials == false)
                     {
-                        health.TakeDamage(power);
+                        health.TakeDamage();
                     }
                     else
-                    {  
-                        health.power += special.damage;
-                        health.TakeDamage(power);   
+                    {
+                        power += special.damage;
+                        health.TakeDamage(power);
                     }
-                    
+
                 }
             }
         }
 
-        if(specials == true && specials.playerDamage > 0)
+        if (specials == true && special.playerDamage > 0)
         {
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            Health heath = player.GetComponent<Health>(); 
-            player.TakeDamage(playerDamage);
+            Health health = GetComponent<Health>();
+            health.TakeDamage();
         }
 
         yield return new WaitForSeconds(0.01f);
@@ -78,8 +78,8 @@ public class Attack : MonoBehaviour
     {
         Health health = collision.GetComponent<Health>();
 
-        if (health != null && health.currentHealth > 0)  
-        { 
+        if (health != null && health.currentHealth > 0)
+        {
             Debug.Log("Enemy in range!");
             return true;
         }
