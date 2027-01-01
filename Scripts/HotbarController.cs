@@ -1,6 +1,7 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
 using UnityEngine.UI;
 
 public class HotbarController : MonoBehaviour
@@ -16,14 +17,19 @@ public class HotbarController : MonoBehaviour
     public Color selectedColour = Color.yellow;
     public Color normalColour = Color.white;
 
-    private int selectedSlot = -1;
+    private int selectedSlot = 1;
+
+    public void Start()
+    {
+        SelectKey(0);
+    }
 
     private void Awake()
     {
         itemDictionary = FindFirstObjectByType<ItemDictionary>();
 
         hotbarKeys = new Key[slotCount];
-        for (int i = 0; i < slotCount; i++)
+        for (int i = 0; i < slotCount; i++) 
         {
             hotbarKeys[i] = i < 9 ? (Key)((int)Key.Digit1 + i) : Key.Digit0;
         }
@@ -38,7 +44,10 @@ public class HotbarController : MonoBehaviour
         {
             if (Keyboard.current[hotbarKeys[i]].wasPressedThisFrame)
             {
-                SelectKey(i);
+                SelectKey(i);                       
+            }
+            if (Input.GetKeyDown(KeyCode.F))
+            {
                 UseItemInSlot(i);
             }
         }
@@ -47,9 +56,12 @@ public class HotbarController : MonoBehaviour
     void UseItemInSlot(int index)
     {
         Slot slot = hotbarPanel.transform.GetChild(index).GetComponent<Slot>();
-        if (slot.currentItem != null)
+
+        if(slot.currentItem != null)
         {
+            Debug.LogError("F pressed");
             Item item = slot.currentItem.GetComponent<Item>();
+
             item.UseItem();
         }
     }
