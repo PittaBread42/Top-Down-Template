@@ -1,9 +1,8 @@
 using UnityEngine;
-
-public class MonoBehaviour : Specials
-{ 
+public class Specials : MonoBehaviour
+{
     public int damage;
-    public float range;  
+    public float range;
     public float duration;
     public int playerDamage;
 }
