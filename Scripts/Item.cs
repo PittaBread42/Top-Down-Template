@@ -105,16 +105,16 @@ public class Item : MonoBehaviour
     public void Eat(Food food)
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
+        Image playerImage = player.GetComponent<Image>();
         Health health = player.GetComponent<Health>();
         Attack attack = player.GetComponent<Attack>();
-
-        //Effects effects = GetComponent<Effects>();
 
         health.RegainHealth();
         Destroy(gameObject);
 
-        //attack.power += effects.powerIncrease; // for duration
-    }
+        attack.power += food.powerIncrease;
+        playerImage.color = food.effectColour;
+    } 
 
     public void GainResource(Tool tool, Collider2D collision)
     {
