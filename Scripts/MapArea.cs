@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MonoBehaviour : MapArea
+public class MapArea : MonoBehaviour
 {
-    public enum areaType { cherry, windy }
+    public enum AreaType { cherry, windy }
 }
