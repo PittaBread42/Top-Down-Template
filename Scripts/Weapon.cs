@@ -1,7 +1,7 @@
 using UnityEngine;
 
-public class MonoBehaviour : Weapon
+public class Weapon : MonoBehaviour
 {
     public int damage;
     public float range;
-}  
+}
