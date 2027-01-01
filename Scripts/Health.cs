@@ -1,6 +1,7 @@
-using UnityEngine;
-using TMPro;
 using System.Collections;
+using TMPro;
+using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class Health : MonoBehaviour
 {
@@ -9,7 +10,8 @@ public class Health : MonoBehaviour
     public bool damageTaken = false;
     public bool healthRegained = false;
 
-    public bool dead;
+    public bool dead = false;
+    public bool shield = false;
     private SpriteRenderer spriteRenderer;
 
     public TMP_Text healthLabel;
@@ -48,9 +50,9 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int damage = 1)
     {
-        if(shield == true)
+        if (shield == true)
         {
-            shield == false;
+            shield = false;
             return;
         }
 
@@ -85,7 +87,7 @@ public class Health : MonoBehaviour
         spriteRenderer.color = originalColour;
     }
 
-    public void RegainHealth(int healthBonus)
+    public void RegainHealth(int healthBonus = 1)
     {
         if (currentHealth < maxHealth)
         {
