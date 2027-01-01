@@ -1,5 +1,7 @@
-using UnityEngine;
+using Mono.Cecil;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
+using UnityEngine;
 
 public class MapTransition : MonoBehaviour
 {
@@ -9,18 +11,16 @@ public class MapTransition : MonoBehaviour
     [SerializeField] Transform teleportTargetPosition;
 
     enum Direction { up, down, left, right, teleport };
- 
-    private MapArea map; 
-    private PlayerMovement move;
-    private Health health;
-    private Attack attack;
+
+    //private MapArea map;
+    //private Health health;
+    //private Attack attack;
 
     void Start()
     {
-        map = GetComponent<MapArea>();
-        move = GetComponent<PlayerMovement>();
-        health = GetComponent<Health>();
-        attack = GetComponent<Attack>();
+        //    map = GetComponent<MapArea>();
+        //    health = GetComponent<Health>();
+        //    attack = GetComponent<Attack>();
     }
 
     private void Awake()
@@ -33,7 +33,7 @@ public class MapTransition : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             FadeTransition(collision.gameObject);
-        
+
             MapController_Manual.Instance?.HighlightArea(mapBoundary.name);
             MapController_Dynamic.Instance?.UpdateCurrentArea(mapBoundary.name);
         }
@@ -52,30 +52,30 @@ public class MapTransition : MonoBehaviour
 
         PauseController.SetPause(false);
 
-        switch(map.areaType)
-        {
-            case AreaType.cherry:
-                Debug.LogError("Cherry");
-                move.moveSpeed = 4.5f; 
-                health.shield = true;
-                attack.playerRange += 0.5f;
-                break;
+        //switch (map.AreaType)
+        //{
+        //    case AreaType.cherry:
+        //        Debug.LogError("Cherry");
+        //        //move.moveSpeed = 4.5f;
+        //        health.shield = true;
+        //        attack.playerRange += 0.5f;
+        //        break;
 
-            case AreaType.windy:
-                Debug.LogError("Windy");
-                move.moveSpeed = 3f;
-                break;
-        }
-    }       
+        //    case AreaType.windy:
+        //        Debug.LogError("Windy");
+        //        //move.moveSpeed = 3f;
+        //        break;
+        //}
+    }
 
     private void updatePlayerPosition(GameObject player)
     {
-        if(direction == Direction.teleport)
+        if (direction == Direction.teleport)
         {
             player.transform.position = teleportTargetPosition.position;
             return;
         }
- 
+
         Vector3 newPos = player.transform.position;
 
         switch (direction)
