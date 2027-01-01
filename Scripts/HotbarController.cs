@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -59,10 +60,13 @@ public class HotbarController : MonoBehaviour
 
         if(slot.currentItem != null)
         {
-            Debug.LogError("F pressed");
-            Item item = slot.currentItem.GetComponent<Item>();
+            if (Input.GetKeyDown(KeyCode.F) && slot = selectedSlot)
+            {
+                Debug.LogError("F pressed");
+                Item item = slot.currentItem.GetComponent<Item>();
 
-            item.UseItem();
+                item.UseItem();
+            }
         }
     }
 
